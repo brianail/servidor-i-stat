@@ -1620,7 +1620,6 @@ def generate_and_open_nurse_route_html(
     .route-summary {{
         background: #F8FAFC;
         border: 1px solid #CBD5E1;
-        border-left: 4px solid #1A73BF;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="/static/app.css?v=20261203_dsf1" />
+  <link rel="stylesheet" href="/static/app.css?v=20261203_dsf2" />
 </head>
 
 <body>
@@ -245,7 +245,7 @@
           </div>
 
           <div class="sidebar-group-items">
-            <button class="nav-tab active" data-tab="tab-dashboard" data-title="Dashboard & Relatórios Executivos"
+            <button class="nav-tab active" data-tab="tab-dashboard" data-title="Dashboard"
               onclick="switchTab('tab-dashboard')">
               <span class="nav-tab-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -253,11 +253,11 @@
                   <path d="M12 20V4" />
                   <path d="M6 20v-6" />
                 </svg>
-                <span>Dashboard &amp; Relatórios</span>
+                <span>Dashboard</span>
               </span>
             </button>
 
-            <button class="nav-tab" data-tab="tab-estoque" data-title="Estoque & Mapeamento"
+            <button class="nav-tab" data-tab="tab-estoque" data-title="Estoque"
               onclick="switchTab('tab-estoque')">
               <span class="nav-tab-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -265,19 +265,19 @@
                   <polyline points="3 8 12 13 21 8" />
                   <line x1="12" y1="13" x2="12" y2="21" />
                 </svg>
-                <span>Estoque &amp; Mapeamento</span>
+                <span>Estoque</span>
               </span>
               <span class="tab-badge" id="badgeCountEstoque">0</span>
             </button>
 
-            <button class="nav-tab" data-tab="tab-radar6m" data-title="Central de Atualizações Semestrais (6m)"
+            <button class="nav-tab" data-tab="tab-radar6m" data-title="Ciclo 6 Meses"
               onclick="switchTab('tab-radar6m')">
               <span class="nav-tab-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="9" />
                   <polyline points="12 7 12 12 15 15" />
                 </svg>
-                <span>Atualizações (6 Meses)</span>
+                <span>Ciclo 6 Meses</span>
               </span>
               <span class="tab-badge tab-badge-alert" id="badgeCountRadar6m">0</span>
             </button>
@@ -290,7 +290,7 @@
                   <path d="M5 21V7l8-4v18" />
                   <path d="M19 21V11l-6-4" />
                 </svg>
-                <span>Clientes &amp; Hospitais</span>
+                <span>Clientes</span>
               </span>
               <span class="tab-badge" id="badgeCountClientes">0</span>
             </button>
@@ -302,11 +302,11 @@
                   <line x1="9" y1="3" x2="9" y2="18" />
                   <line x1="15" y1="6" x2="15" y2="21" />
                 </svg>
-                <span>Rota da Enfermeira</span>
+                <span>Rotas</span>
               </span>
             </button>
 
-            <button class="nav-tab" data-tab="tab-etiquetas" data-title="Impressão de Etiquetas — Zebra ZD230"
+            <button class="nav-tab" data-tab="tab-etiquetas" data-title="Etiquetas Zebra ZD230"
               onclick="switchTab('tab-etiquetas')">
               <span class="nav-tab-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -314,7 +314,7 @@
                   <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                   <rect x="6" y="14" width="12" height="8" />
                 </svg>
-                <span>Etiquetas Zebra ZD230</span>
+                <span>Etiquetas</span>
               </span>
             </button>
           </div>
@@ -322,7 +322,7 @@
           <div class="sidebar-divider-section">
             <div class="sidebar-section-label">Sistema</div>
 
-            <button class="nav-tab" id="navTabAdminUsers" data-tab="tab-admin" data-title="Usuários & Auditoria (Admin)"
+            <button class="nav-tab" id="navTabAdminUsers" data-tab="tab-admin" data-title="Usuários & Auditoria"
               onclick="switchTab('tab-admin')">
               <span class="nav-tab-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -331,12 +331,12 @@
                   <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
-                <span>Usuários &amp; Logs</span>
+                <span>Usuários</span>
               </span>
               <span class="tab-badge" id="badgeCountAdminUsers">0</span>
             </button>
 
-            <button class="nav-tab" data-tab="tab-servidor" data-title="Servidor Local & SharePoint"
+            <button class="nav-tab" data-tab="tab-servidor" data-title="Servidor & SharePoint"
               onclick="switchTab('tab-servidor')">
               <span class="nav-tab-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -345,7 +345,7 @@
                   <line x1="6" y1="6" x2="6.01" y2="6" />
                   <line x1="6" y1="18" x2="6.01" y2="18" />
                 </svg>
-                <span>Servidor &amp; SharePoint</span>
+                <span>Servidor</span>
               </span>
             </button>
           </div>
@@ -401,7 +401,7 @@
               </svg>
             </button>
           </div>
-          <h1 class="topbar-title" id="lblTopPageTitle">Dashboard &amp; Relatórios Executivos</h1>
+          <h1 class="topbar-title" id="lblTopPageTitle">Dashboard</h1>
         </div>
 
         <div class="topbar-right">
@@ -543,7 +543,7 @@
                 </svg>
               </div>
               <div class="dash-hero-left">
-                <h2 class="dash-hero-title" id="lblDashWelcomeTitle">Parque de Equipamentos Abbott i-STAT</h2>
+                <h2 class="dash-hero-title" id="lblDashWelcomeTitle">Equipamentos Abbott i-STAT</h2>
                 <p class="dash-hero-sub" id="lblDashWelcomeSub">Acompanhamento consolidado de analisadores, impressoras,
                   comodatos, estoque sede, cidades atendidas e ciclo semestral (6m).</p>
               </div>
@@ -3157,7 +3157,7 @@
 
   <div id="lydaDatePickerPopover" class="lyda-datepicker-popover"></div>
   <div id="toastContainer"></div>
-  <script src="/static/app.js?v=20261203_dsf1"></script>
+  <script src="/static/app.js?v=20261203_dsf2"></script>
 </body>
 
 </html>

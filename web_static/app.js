@@ -4350,19 +4350,19 @@ function renderExecutiveDashboard() {
       </div>
 
       <div class="dash-cycle-grid">
-        <div class="dash-cycle-box" style="border-left:3px solid #16A34A;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('EM_DIA');">
+        <div class="dash-cycle-box" onclick="switchTab('tab-radar6m'); setRadarSubFilter('EM_DIA');">
           <div class="dcb-val" style="color:var(--color-dsf-success-text);">${cOk}</div>
           <div class="dcb-lbl">Em Dia (6m)</div>
         </div>
-        <div class="dash-cycle-box" style="border-left:3px solid #F59E0B;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCENDO');">
+        <div class="dash-cycle-box" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCENDO');">
           <div class="dcb-val" style="color:var(--color-dsf-warning-text);">${cVencendo}</div>
           <div class="dcb-lbl">Perto 6m (<=45d)</div>
         </div>
-        <div class="dash-cycle-box" style="border-left:3px solid #CC2229;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCIDA');">
+        <div class="dash-cycle-box" style="border-color:var(--color-dsf-danger-border);" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCIDA');">
           <div class="dcb-val" style="color:var(--color-dsf-danger-text);">${cVencida}</div>
           <div class="dcb-lbl">Vencidos (>6m)</div>
         </div>
-        <div class="dash-cycle-box" style="border-left:3px solid #64748B;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('SEM_DATA');">
+        <div class="dash-cycle-box" onclick="switchTab('tab-radar6m'); setRadarSubFilter('SEM_DATA');">
           <div class="dcb-val" style="color:var(--color-dsf-text-muted);">${cSemData}</div>
           <div class="dcb-lbl">Sem Data Base</div>
         </div>
@@ -4557,7 +4557,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
   let tableHtml = "";
   let clientMetaHtml = "";
   let summaryCells = [
-    ["Total Cadastrados", k.total || 0, "100% do parque"],
+    ["Total Cadastrados", k.total || 0, "100% cadastrados"],
     ["Em Hospitais / Clientes", k.em_cliente || 0, `${formatRealPct(k.em_cliente || 0, totalAll)} em operação`],
     ["No Estoque LYDA", k.em_estoque || 0, `${k.estoque_novos || 0} novos • ${k.estoque_usados || 0} usados • ${k.estoque_backup || 0} bkp`],
     ["Em Comodato / Aluguel", k.comodato_aluguel || 0, "Patrimônio LYDA"],
@@ -4729,7 +4729,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
     reportSub = "Equipamentos próximos de 6 meses, com ciclo vencido, aguardando bancada ou sem data base registrada";
     const pendItems = items.filter(it => isItemNeedingRadarAttention(it));
     summaryCells = [
-      ["Total Cadastrados", k.total || 0, "Parque total"],
+      ["Total Cadastrados", k.total || 0, "Total cadastrado"],
       ["Ciclo Em Dia", k.ciclo_em_dia || 0, "Atualizados < 6m"],
       ["Perto de 6 Meses", k.ciclo_vencendo || 0, "Até 45 dias"],
       ["Ciclo Vencido", k.ciclo_vencida || 0, "Atraso > 6m"],
@@ -4778,7 +4778,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
     summaryCells = [
       ["Instituições Cadastradas", clients.length, "Carteira total"],
       ["Com Equipamentos", hospWithItems, "Operação ativa"],
-      ["Aparelhos em Hospitais", k.em_cliente || 0, "Parque externo"],
+      ["Aparelhos em Hospitais", k.em_cliente || 0, "Em operação externa"],
       ["Com Comodato", clients.filter(c => (c._comodato_count || 0) > 0).length, "Contratos LYDA"],
       ["Com Venda Direta", clients.filter(c => (c._venda_count || 0) > 0).length, "Clientes venda"],
       ["Com Pendência 6m", hospPend6m, "Para roteiro técnico"],
@@ -4822,10 +4822,10 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
     reportSub = "Aparelhos i-STAT com registro de defeito, em assistência técnica ou devolvidos com observação";
     const defItems = items.filter(it => it._row_state === "DEFEITO");
     summaryCells = [
-      ["Total em Manutenção", defItems.length, `${formatRealPct(defItems.length, totalAll)} do parque`],
+      ["Total em Manutenção", defItems.length, `${formatRealPct(defItems.length, totalAll)} do total`],
       ["Em Hospitais", k.defeito_em_cliente || 0, "Aguardando retirada / reparo"],
       ["No Estoque LYDA", k.defeito_em_estoque || 0, "Assistência SP / triagem"],
-      ["Parque Total", k.total || 0, "Referência cadastral"],
+      ["Total de Aparelhos", k.total || 0, "Referência cadastral"],
       ["Operação Normal", Math.max(0, (k.total || 0) - defItems.length), "Sem restrição técnica"],
       ["Emitido por", userStr, "Controle Técnico LYDA"],
     ];

@@ -1666,7 +1666,6 @@ html.dark .sidebar-floating-tooltip {
 .cycle-alert-banner {
   background: var(--color-dsf-warning-soft);
   border: 1px solid var(--color-dsf-warning-border);
-  border-left: 4px solid var(--color-dsf-warning);
   border-radius: 14px;
   padding: 12px 16px;
   margin-bottom: 14px;
@@ -2120,7 +2119,6 @@ table.data-table thead th {
 table.data-table tbody tr {
   background-color: var(--color-dsf-surface);
   border-bottom: 1px solid var(--color-dsf-border);
-  border-left: 3px solid transparent;
   font-variant-numeric: tabular-nums;
   transition: background-color 0.12s ease;
 }
@@ -2129,13 +2127,11 @@ table.data-table tbody tr.row-estoque,
 table.data-table tbody tr.row-comodato,
 table.data-table tbody tr.row-venda {
   background-color: var(--color-dsf-surface);
-  border-left-color: transparent;
 }
 
 /* Destaque sutil exclusivo para defeito/manutenção (DSF #CC2229) */
 table.data-table tbody tr.row-defeito {
   background-color: rgba(204, 34, 41, 0.04);
-  border-left-color: var(--color-dsf-danger);
 }
 
 table.data-table tbody tr:hover,
@@ -2151,7 +2147,6 @@ table.data-table tbody tr.row-defeito:hover {
 
 table.data-table tbody tr.row-selected {
   background-color: var(--color-dsf-row-selected) !important;
-  border-left-color: var(--color-dsf-primary) !important;
 }
 
 table.data-table td {
@@ -2489,7 +2484,7 @@ html.dark .badge-dwl {
 }
 
 .client-edit-drawer {
-  border-left: 4px solid var(--color-dsf-primary);
+  border-color: var(--color-dsf-primary-border);
   background: var(--color-dsf-surface);
 }
 
@@ -2803,7 +2798,6 @@ html.dark .badge-dwl {
 .cycle-box {
   background: var(--color-dsf-surface-2);
   border: 1px solid var(--color-dsf-border);
-  border-left: 4px solid var(--color-dsf-primary);
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 12px;
@@ -3609,8 +3603,7 @@ html.dark .dash-flagship-icon {
   margin-top: 12px;
   padding: 14px 16px;
   background: var(--color-dsf-surface-2);
-  border: 1px solid var(--color-dsf-border);
-  border-left: 4px solid var(--color-dsf-primary);
+  border: 1px solid var(--color-dsf-primary-border);
   border-radius: 12px;
 }
 
@@ -4015,7 +4008,6 @@ html.dark .zebra-platen-stage {
   padding: 14px 16px;
   background: var(--color-dsf-surface-2);
   border: 1px solid var(--color-dsf-primary-border);
-  border-left: 4px solid var(--color-dsf-primary);
   border-radius: 12px;
   display: grid;
   grid-template-columns: 235px minmax(0, 1fr);
@@ -4097,8 +4089,7 @@ html.dark .modal-zebra-preview-caption {
   color: var(--color-dsf-text);
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid var(--color-dsf-border);
-  border-left: 4px solid var(--color-dsf-primary);
+  border: 1px solid var(--color-dsf-primary-border);
   box-shadow: var(--shadow-xl);
   font-size: 12.5px;
   font-weight: 600;
@@ -4106,11 +4097,10 @@ html.dark .modal-zebra-preview-caption {
 }
 
 .toast.success {
-  border-left-color: var(--color-dsf-success);
+  border-color: var(--color-dsf-success-border);
 }
 
 .toast.error {
-  border-left-color: var(--color-dsf-danger);
   background: var(--color-dsf-danger);
   color: #FFFFFF;
   border-color: var(--color-dsf-danger);
@@ -4131,7 +4121,6 @@ html.dark .modal-zebra-preview-caption {
   gap: 12px;
   background: var(--color-dsf-warning-soft);
   border: 1px solid var(--color-dsf-warning-border);
-  border-left: 4px solid var(--color-dsf-warning);
   border-radius: 12px;
   padding: 12px 14px;
 }
