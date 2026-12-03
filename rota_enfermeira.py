@@ -1594,20 +1594,20 @@ def generate_and_open_nurse_route_html(
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1.5px solid #CBD5E1;
+        border-bottom: 2px solid #1A73BF;
         padding-bottom: 12px;
         margin-bottom: 16px;
         gap: 16px;
     }}
     .timbre-title {{
-        border-left: 1.5px solid #94A3B8;
+        border-left: 2px solid #1A73BF;
         padding-left: 16px;
         text-align: right;
     }}
     .doc-title {{
         font-size: 14.5px;
         font-weight: 800;
-        color: #0F172A;
+        color: #0F4C82;
         text-transform: uppercase;
         line-height: 1.3;
     }}
@@ -1620,7 +1620,7 @@ def generate_and_open_nurse_route_html(
     .route-summary {{
         background: #F8FAFC;
         border: 1px solid #CBD5E1;
-        border-left: 4px solid #1E3A8A;
+        border-left: 4px solid #1A73BF;
         border-radius: 6px;
         padding: 10px 14px;
         margin-bottom: 16px;
@@ -1635,7 +1635,7 @@ def generate_and_open_nurse_route_html(
         overflow: hidden;
     }}
     .stop-header {{
-        background: #0F172A;
+        background: #0F4C82;
         color: #FFFFFF;
         padding: 8px 12px;
         display: flex;
@@ -1643,7 +1643,7 @@ def generate_and_open_nurse_route_html(
         align-items: center;
     }}
     .stop-badge {{
-        background: #2563EB;
+        background: #1A73BF;
         color: #FFFFFF;
         font-size: 10px;
         font-weight: 800;
@@ -1695,32 +1695,32 @@ def generate_and_open_nurse_route_html(
         border-radius: 4px;
         margin-left: 4px;
     }}
-    .btn-maps {{ background: #2563EB; color: #FFFFFF; }}
-    .btn-waze {{ background: #0284C7; color: #FFFFFF; }}
+    .btn-maps {{ background: #1A73BF; color: #FFFFFF; }}
+    .btn-waze {{ background: #0F4C82; color: #FFFFFF; }}
     .no-print-bar {{
         max-width: 210mm;
         margin: 0 auto 14px auto;
-        background: #0F172A;
+        background: #0F4C82;
         color: #FFFFFF;
         padding: 12px 16px;
-        border-radius: 6px;
+        border-radius: 10px;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }}
     .btn-action {{
-        background: #2563EB;
+        background: #1A73BF;
         color: #FFFFFF;
         border: none;
         padding: 8px 14px;
         font-size: 12px;
         font-weight: 700;
-        border-radius: 4px;
+        border-radius: 8px;
         cursor: pointer;
         text-decoration: none;
         margin-left: 8px;
     }}
-    .btn-green {{ background: #059669; }}
+    .btn-green {{ background: #16A34A; }}
     .gov-signatures-grid {{
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -1998,12 +1998,12 @@ def generate_nurse_route_pdf(
             canvas_obj.drawString(margin_x, page_h - 17 * mm, "LYDA")
 
         x_div = page_w - 102 * mm
-        canvas_obj.setStrokeColor(colors.HexColor("#94A3B8"))
-        canvas_obj.setLineWidth(1.0)
+        canvas_obj.setStrokeColor(colors.HexColor("#1A73BF"))
+        canvas_obj.setLineWidth(1.2)
         canvas_obj.line(x_div, page_h - 22.5 * mm, x_div, page_h - 9.5 * mm)
 
         x_txt = x_div + 4.5 * mm
-        canvas_obj.setFillColor(colors.HexColor("#0F172A"))
+        canvas_obj.setFillColor(colors.HexColor("#0F4C82"))
         canvas_obj.setFont("Helvetica-Bold", 10.0)
         canvas_obj.drawString(x_txt, page_h - 13.3 * mm, "Roteiro Oficial de Visita Técnica")
         canvas_obj.drawString(x_txt, page_h - 17.5 * mm, "e Atualização de Equipamentos i-STAT")
@@ -2015,8 +2015,8 @@ def generate_nurse_route_pdf(
             f"Data: {route_date}   |   Resp.: {str(nurse_name or '')[:30]}",
         )
 
-        canvas_obj.setStrokeColor(colors.HexColor("#CBD5E1"))
-        canvas_obj.setLineWidth(0.8)
+        canvas_obj.setStrokeColor(colors.HexColor("#1A73BF"))
+        canvas_obj.setLineWidth(1.2)
         canvas_obj.line(margin_x, page_h - 24.5 * mm, page_w - margin_x, page_h - 24.5 * mm)
 
         # Rodapé Oficial do Timbre LYDA (3 colunas)
@@ -2069,7 +2069,7 @@ def generate_nurse_route_pdf(
         fontName="Helvetica-Bold",
         fontSize=9.2,
         leading=12.5,
-        textColor=colors.HexColor("#1D4ED8"),
+        textColor=colors.HexColor("#0F4C82"),
     )
     st_stop_hdr = ParagraphStyle(
         "LydaStopHdr",
@@ -2214,7 +2214,7 @@ def generate_nurse_route_pdf(
 
     qr_col = [
         qr_flowable,
-        Paragraph('<font size="6.8" color="#1E3A8A"><b>QR Code Google Maps</b></font>', ParagraphStyle("QRC", parent=st_cell, alignment=1)),
+        Paragraph('<font size="6.8" color="#0F4C82"><b>QR Code Google Maps</b></font>', ParagraphStyle("QRC", parent=st_cell, alignment=1)),
     ]
 
     nav_tbl = Table([[summary_left, qr_col]], colWidths=[usable_w - 33 * mm, 33 * mm])
@@ -2222,7 +2222,7 @@ def generate_nurse_route_pdf(
         TableStyle(
             [
                 ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#EFF6FF")),
-                ("BOX", (0, 0), (-1, -1), 1.0, colors.HexColor("#2563EB")),
+                ("BOX", (0, 0), (-1, -1), 1.0, colors.HexColor("#1A73BF")),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                 ("ALIGN", (1, 0), (1, 0), "CENTER"),
                 ("LEFTPADDING", (0, 0), (-1, -1), 9),
@@ -2303,7 +2303,7 @@ def generate_nurse_route_pdf(
         stop_hdr_tbl.setStyle(
             TableStyle(
                 [
-                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0F172A")),
+                    ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0F4C82")),
                     ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                     ("LEFTPADDING", (0, 0), (-1, -1), 8),
                     ("RIGHTPADDING", (0, 0), (-1, -1), 8),

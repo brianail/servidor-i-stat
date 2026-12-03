@@ -1,95 +1,61 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LYDA — Controle de Estoque i-STAT, Radar 6 Meses & Rota da Enfermeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="/static/app.css?v=20261116_v3" />
+  <link rel="stylesheet" href="/static/app.css?v=20261203_dsf1" />
 </head>
 
 <body>
 
   <!-- ===================================================================== -->
-  <!-- TELA DE LOGIN CORPORATIVA                                             -->
+  <!-- TELA DE LOGIN SPLIT-SCREEN PADRÃO DSF — ADAPTADA PARA LYDA            -->
   <!-- ===================================================================== -->
   <div class="login-screen" id="loginScreen">
     <div class="login-split-card">
 
-      <!-- PAINEL ESQUERDO: BRANDING LYDA -->
-      <div class="login-showcase">
-        <div class="login-showcase-top">
-          <div class="login-brand-row">
-            <div class="brand-logo-transparent" id="loginLogoContainer">
+      <!-- PAINEL ESQUERDO: FORMULÁRIO DE ACESSO -->
+      <div class="login-form-side">
+        <div class="login-form-brand">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="brand-logo-transparent" id="loginLogoFormContainer">
               <span class="brand-fallback-wordmark">LYDA</span>
             </div>
-            <span class="brand-pill-tag">SISTEMA INTERNO</span>
+            <span class="brand-pill-tag">i-STAT</span>
           </div>
-
-          <h1 class="login-showcase-title">
-            Controle Patrimonial e Logística i-STAT
-          </h1>
-          <p class="login-showcase-desc">
-            Sistema interno de rastreabilidade de números de série, controle de comodato, atualização semestral
-            CLEW/JAMS e expedição técnica.
-          </p>
-
-          <div class="login-feature-list">
-            <div class="login-feature-item">
-              <div class="login-feature-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15 15" />
-                </svg>
-              </div>
-              <div>
-                <strong>Radar Semestral (6 em 6 Meses)</strong>
-                <span>Alertas automáticos quando faltam 45 dias ou menos para atualização CLEW / JAMS.</span>
-              </div>
-            </div>
-
-            <div class="login-feature-item">
-              <div class="login-feature-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-                  <line x1="9" y1="3" x2="9" y2="18" />
-                  <line x1="15" y1="6" x2="15" y2="21" />
-                </svg>
-              </div>
-              <div>
-                <strong>Rota da Enfermeira &amp; PDF Oficial</strong>
-                <span>Otimização de paradas por proximidade, mapa interativo e protocolo pronto para WhatsApp.</span>
-              </div>
-            </div>
-
-            <div class="login-feature-item">
-              <div class="login-feature-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <div>
-                <strong>Rastreabilidade &amp; Backup SharePoint</strong>
-                <span>Auditoria completa por operador, leitura de código de barras USB e backup diário
-                  automático.</span>
-              </div>
-            </div>
+          <div class="login-form-brand-actions">
+            <button type="button" class="topbar-icon-btn" onclick="toggleThemeMode()" title="Alternar tema Claro / Escuro"
+              aria-label="Alternar tema Claro ou Escuro">
+              <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <svg class="theme-icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            </button>
           </div>
         </div>
 
-        <div class="login-showcase-footer">
-          <span>LYDA Comércio Importação e Exportação Ltda.</span>
-          <span>Ambiente Corporativo</span>
-        </div>
-      </div>
-
-      <!-- PAINEL DIREITO: FORMULÁRIO DE ACESSO -->
-      <div class="login-form-side">
         <div class="login-form-header">
-          <h2>Acesso ao Sistema</h2>
-          <p>Entre com suas credenciais para acessar o painel da LYDA.</p>
+          <h2>Bem-vindo de volta</h2>
+          <p>Entre com suas credenciais corporativas para acessar o controle de estoque e rotas da LYDA.</p>
         </div>
 
         <form onsubmit="submitLogin(event)" class="login-modern-form" autocomplete="on">
@@ -151,8 +117,8 @@
           <div id="lblLoginError" class="login-error-alert" style="display:none;"></div>
 
           <button type="submit" id="btnLoginSubmit" class="login-submit-btn">
-            <span>Entrar</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <span>Entrar no Sistema</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
@@ -165,186 +131,253 @@
           </div>
           <div class="quick-user-pills" id="divLoginQuickPills"></div>
         </div>
+
+        <div class="login-form-footer">
+          <span>LYDA Comércio Importação e Exportação Ltda.</span>
+          <span>Acesso Interno</span>
+        </div>
+      </div>
+
+      <!-- PAINEL DIREITO: SHOWCASE INSTITUCIONAL DSF DARK NAVY GLASS -->
+      <div class="login-showcase">
+        <div class="login-orb login-orb-1 animate-pulse-slow"></div>
+        <div class="login-orb login-orb-2 animate-pulse-slow"></div>
+
+        <div class="login-showcase-glass animate-fade-in-up">
+          <div class="login-brand-row">
+            <div class="brand-logo-transparent" id="loginLogoContainer">
+              <span class="brand-fallback-wordmark">LYDA</span>
+            </div>
+            <span class="brand-pill-tag">Sistema Homologado</span>
+          </div>
+
+          <div>
+            <h1 class="login-showcase-title">
+              Controle Patrimonial e Logística i-STAT
+            </h1>
+            <p class="login-showcase-desc" style="margin-top:8px;">
+              Plataforma corporativa de rastreabilidade de números de série, controle de comodato, atualização semestral
+              CLEW/JAMS e expedição técnica hospitalar.
+            </p>
+          </div>
+
+          <div class="login-feature-list">
+            <div class="login-feature-item">
+              <div class="login-feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 15" />
+                </svg>
+              </div>
+              <div>
+                <strong>Radar Semestral (6 em 6 Meses)</strong>
+                <span>Monitoramento preventivo com avisos automáticos quando faltam 45 dias ou menos para atualização CLEW / JAMS.</span>
+              </div>
+            </div>
+
+            <div class="login-feature-item">
+              <div class="login-feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
+              </div>
+              <div>
+                <strong>Rota da Enfermeira &amp; Documentos no Timbre LYDA</strong>
+                <span>Otimização de paradas por proximidade, mapa interativo, romaneios com código de barras e PDF pronto para Gov.br.</span>
+              </div>
+            </div>
+
+            <div class="login-feature-item">
+              <div class="login-feature-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <strong>Auditoria, Etiquetas Zebra ZD230 &amp; SharePoint</strong>
+                <span>Rastreabilidade completa por operador, leitura óptica USB em lote e backup diário automatizado.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="login-showcase-footer">
+            <span>LYDA • Gestão de Ativos Abbott i-STAT</span>
+            <span>Ambiente Corporativo</span>
+          </div>
+        </div>
       </div>
 
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- SHELL PRINCIPAL: SIDEBAR ESQUERDA + ÁREA CENTRAL                      -->
+  <!-- SHELL PRINCIPAL DSF: SIDEBAR ESQUERDA (240px/64px) + TOPBAR STICKY    -->
   <!-- ===================================================================== -->
   <div class="app-shell" id="appShell">
 
-    <!-- SIDEBAR DE NAVEGAÇÃO PADRONIZADA -->
+    <!-- SIDEBAR PADRÃO DSF (ACOMPANHA TEMA CLARO / ESCURO) -->
     <aside class="sidebar">
-      <div>
-        <!-- CABEÇALHO DA MARCA SEM LOGO QUADRADO E SEM TEXTO FATIADO -->
+      <div class="sidebar-top-scroll">
+        <!-- HEADER 64px DA MARCA LYDA -->
         <div class="sidebar-brand">
-          <div class="sidebar-brand-top">
-            <div class="sidebar-logo-clean" id="logoContainer">
-              <span class="brand-fallback-wordmark">LYDA</span>
+          <div class="sidebar-brand-identity">
+            <div class="sidebar-brand-top">
+              <div class="sidebar-logo-clean" id="logoContainer">
+                <span class="brand-fallback-wordmark">LYDA</span>
+              </div>
+              <span class="brand-pill-tag">i-STAT</span>
             </div>
-            <span class="brand-pill-tag">i-STAT</span>
-            <button class="sidebar-collapse-btn" id="btnSidebarCollapse" onclick="toggleSidebarCollapsed()"
-              title="Recolher / Expandir Menu Lateral">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <line x1="9" y1="3" x2="9" y2="21" />
-                <polyline points="15 9 12 12 15 15" />
-              </svg>
-            </button>
+            <div class="sidebar-brand-sub">Controle de Estoque &amp; Rotas</div>
           </div>
-          <div class="sidebar-brand-sub">Controle de Estoque & Rotas</div>
         </div>
 
-        <nav class="sidebar-nav">
-          <div class="sidebar-section-label">Painel & Operação</div>
+        <nav class="sidebar-nav" onscroll="hideSidebarTooltip()">
+          <div class="sidebar-group-pill" title="Operação i-STAT">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Operação i-STAT</span>
+          </div>
 
-          <button class="nav-tab active" data-tab="tab-dashboard" data-title="Dashboard & Relatórios Executivos"
-            onclick="switchTab('tab-dashboard')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M18 20V10" />
-                <path d="M12 20V4" />
-                <path d="M6 20v-6" />
-              </svg>
-              <span>Dashboard & Relatórios</span>
-            </span>
-          </button>
+          <div class="sidebar-group-items">
+            <button class="nav-tab active" data-tab="tab-dashboard" data-title="Dashboard & Relatórios Executivos"
+              onclick="switchTab('tab-dashboard')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 20V10" />
+                  <path d="M12 20V4" />
+                  <path d="M6 20v-6" />
+                </svg>
+                <span>Dashboard &amp; Relatórios</span>
+              </span>
+            </button>
 
-          <button class="nav-tab" data-tab="tab-estoque" data-title="Estoque & Mapeamento"
-            onclick="switchTab('tab-estoque')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-              </svg>
-              <span>Estoque & Mapeamento</span>
-            </span>
-            <span class="tab-badge" id="badgeCountEstoque">0</span>
-          </button>
+            <button class="nav-tab" data-tab="tab-estoque" data-title="Estoque & Mapeamento"
+              onclick="switchTab('tab-estoque')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
+                  <polyline points="3 8 12 13 21 8" />
+                  <line x1="12" y1="13" x2="12" y2="21" />
+                </svg>
+                <span>Estoque &amp; Mapeamento</span>
+              </span>
+              <span class="tab-badge" id="badgeCountEstoque">0</span>
+            </button>
 
-          <button class="nav-tab" data-tab="tab-radar6m" data-title="Central de Atualizações Semestrais (6m)"
-            onclick="switchTab('tab-radar6m')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <circle cx="12" cy="12" r="9" />
-                <polyline points="12 7 12 12 15 15" />
-              </svg>
-              <span>Atualizações (6 Meses)</span>
-            </span>
-            <span class="tab-badge tab-badge-alert" id="badgeCountRadar6m">0</span>
-          </button>
+            <button class="nav-tab" data-tab="tab-radar6m" data-title="Central de Atualizações Semestrais (6m)"
+              onclick="switchTab('tab-radar6m')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 15" />
+                </svg>
+                <span>Atualizações (6 Meses)</span>
+              </span>
+              <span class="tab-badge tab-badge-alert" id="badgeCountRadar6m">0</span>
+            </button>
 
-          <button class="nav-tab" data-tab="tab-clientes" data-title="Clientes & Hospitais"
-            onclick="switchTab('tab-clientes')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M3 21h18" />
-                <path d="M5 21V7l8-4v18" />
-                <path d="M19 21V11l-6-4" />
-              </svg>
-              <span>Clientes & Hospitais</span>
-            </span>
-            <span class="tab-badge" id="badgeCountClientes">0</span>
-          </button>
+            <button class="nav-tab" data-tab="tab-clientes" data-title="Clientes & Hospitais"
+              onclick="switchTab('tab-clientes')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18" />
+                  <path d="M5 21V7l8-4v18" />
+                  <path d="M19 21V11l-6-4" />
+                </svg>
+                <span>Clientes &amp; Hospitais</span>
+              </span>
+              <span class="tab-badge" id="badgeCountClientes">0</span>
+            </button>
 
-          <button class="nav-tab" data-tab="tab-rota" data-title="Rota da Enfermeira" onclick="switchTab('tab-rota')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
-                <line x1="9" y1="3" x2="9" y2="18" />
-                <line x1="15" y1="6" x2="15" y2="21" />
-              </svg>
-              <span>Rota da Enfermeira</span>
-            </span>
-          </button>
+            <button class="nav-tab" data-tab="tab-rota" data-title="Rota da Enfermeira" onclick="switchTab('tab-rota')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                  <line x1="9" y1="3" x2="9" y2="18" />
+                  <line x1="15" y1="6" x2="15" y2="21" />
+                </svg>
+                <span>Rota da Enfermeira</span>
+              </span>
+            </button>
 
-          <button class="nav-tab" data-tab="tab-etiquetas" data-title="Impressão de Etiquetas — Zebra ZD230"
-            onclick="switchTab('tab-etiquetas')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <polyline points="6 9 6 2 18 2 18 9" />
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                <rect x="6" y="14" width="12" height="8" />
-              </svg>
-              <span>Etiquetas Zebra ZD230</span>
-            </span>
-          </button>
+            <button class="nav-tab" data-tab="tab-etiquetas" data-title="Impressão de Etiquetas — Zebra ZD230"
+              onclick="switchTab('tab-etiquetas')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+                <span>Etiquetas Zebra ZD230</span>
+              </span>
+            </button>
+          </div>
 
-          <div class="sidebar-section-label">Administração & Rede</div>
+          <div class="sidebar-divider-section">
+            <div class="sidebar-section-label">Sistema</div>
 
-          <button class="nav-tab" id="navTabAdminUsers" data-tab="tab-admin" data-title="Usuários & Auditoria (Admin)"
-            onclick="switchTab('tab-admin')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-              <span>Usuários & Logs (Admin)</span>
-            </span>
-            <span class="tab-badge" id="badgeCountAdminUsers">0</span>
-          </button>
+            <button class="nav-tab" id="navTabAdminUsers" data-tab="tab-admin" data-title="Usuários & Auditoria (Admin)"
+              onclick="switchTab('tab-admin')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span>Usuários &amp; Logs</span>
+              </span>
+              <span class="tab-badge" id="badgeCountAdminUsers">0</span>
+            </button>
 
-          <button class="nav-tab" data-tab="tab-servidor" data-title="Servidor Local & SharePoint"
-            onclick="switchTab('tab-servidor')">
-            <span class="nav-tab-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
-                <rect x="2" y="2" width="20" height="8" rx="2" />
-                <rect x="2" y="14" width="20" height="8" rx="2" />
-                <line x1="6" y1="6" x2="6.01" y2="6" />
-                <line x1="6" y1="18" x2="6.01" y2="18" />
-              </svg>
-              <span>Servidor & SharePoint</span>
-            </span>
-          </button>
+            <button class="nav-tab" data-tab="tab-servidor" data-title="Servidor Local & SharePoint"
+              onclick="switchTab('tab-servidor')">
+              <span class="nav-tab-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+                <span>Servidor &amp; SharePoint</span>
+              </span>
+            </button>
+          </div>
         </nav>
       </div>
 
-      <!-- RODAPÉ DA SIDEBAR: POD COMPACTO E MODERNO DO USUÁRIO LOGADO -->
+      <!-- RODAPÉ DA SIDEBAR PADRÃO DSF: RECOLHER / EXPANDIR -->
       <div class="sidebar-footer">
-        <div class="user-pod">
-          <div class="user-pod-left" onclick="openProfileModal()" title="Editar Meu Perfil e Senha">
-            <div class="user-avatar" id="topUserAvatar">LY</div>
-            <div class="user-chip-info">
-              <span class="user-chip-name" id="topUserName">Usuário</span>
-              <span class="user-chip-role" id="topUserRole">Administrador</span>
-            </div>
-          </div>
-          <div class="user-pod-actions">
-            <button class="user-icon-btn" onclick="openProfileModal()" title="Meu Perfil & Alterar Senha">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="3" />
-                <path
-                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
-              </svg>
-            </button>
-            <button class="user-icon-btn logout" onclick="logoutUser()" title="Encerrar Sessão (Sair)">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <polyline points="16 17 21 12 16 7" />
-                <line x1="21" y1="12" x2="9" y2="12" />
-              </svg>
-            </button>
-          </div>
-        </div>
+        <button type="button" class="sidebar-collapse-footer-btn" id="btnSidebarCollapse"
+          onclick="toggleSidebarCollapsed()" title="Recolher / Expandir Menu Lateral"
+          aria-label="Recolher ou expandir menu lateral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Recolher</span>
+        </button>
       </div>
     </aside>
+
+    <!-- TOOLTIP FLUTUANTE DA SIDEBAR RECOLHIDA -->
+    <div id="sidebarFloatingTooltip" class="sidebar-floating-tooltip"></div>
 
     <!-- ÁREA PRINCIPAL -->
     <div class="main-area">
 
-      <!-- TOPBAR EM LINHA ÚNICA LIMPA E PADRONIZADA -->
+      <!-- TOPBAR STICKY PADRÃO DSF (64px) -->
       <header class="topbar">
         <div class="topbar-left">
           <div class="topbar-nav-group">
             <button class="topbar-nav-btn" id="btnTopbarSidebarToggle" onclick="toggleSidebarCollapsed()"
-              title="Recolher / Expandir Menu Lateral">
+              title="Recolher / Expandir Menu Lateral" aria-label="Alternar menu lateral">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -352,63 +385,142 @@
               </svg>
             </button>
             <button class="topbar-nav-btn" id="btnNavBack" onclick="navigateAppHistory(-1)"
-              title="Voltar para a tela anterior" disabled>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              title="Voltar para a tela anterior" aria-label="Voltar" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12" />
                 <polyline points="12 19 5 12 12 5" />
               </svg>
-              <span>Voltar</span>
             </button>
-            <button class="topbar-nav-btn" id="btnNavForward" onclick="navigateAppHistory(1)" title="Avançar" disabled>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            <button class="topbar-nav-btn" id="btnNavForward" onclick="navigateAppHistory(1)" title="Avançar"
+              aria-label="Avançar" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg>
             </button>
           </div>
-          <h1 class="topbar-title" id="lblTopPageTitle">Dashboard & Relatórios Executivos</h1>
+          <h1 class="topbar-title" id="lblTopPageTitle">Dashboard &amp; Relatórios Executivos</h1>
         </div>
 
         <div class="topbar-right">
           <div class="scan-box" title="Bipe com o leitor USB a qualquer momento ou digite o serial e aperte Enter">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              style="color:var(--color-dsf-text-muted); flex-shrink:0;">
               <path d="M3 5v14" />
               <path d="M8 5v14" />
               <path d="M12 5v14" />
               <path d="M17 5v14" />
               <path d="M21 5v14" />
             </svg>
-            <input type="text" id="inpQuickScan" placeholder="Bipar ou digitar serial..." autocomplete="off"
+            <input type="text" id="inpQuickScan" placeholder="Bipar ou buscar serial..." autocomplete="off"
               onkeydown="if(event.key==='Enter'){event.preventDefault();handleQuickScanInput();}" />
-            <button class="btn btn-secondary btn-sm" onclick="handleQuickScanInput()"><svg width="13" height="13"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="21" y1="21" x2="16.5" y2="16.5" />
-              </svg>Buscar</button>
+            <button class="btn btn-secondary btn-sm" style="height:28px; padding:0 9px;"
+              onclick="handleQuickScanInput()">Buscar</button>
           </div>
+
           <button type="button" class="btn btn-secondary btn-sm scan-batch-toggle" id="btnToggleBatchScanMode"
             onclick="toggleBatchScanMode()"
             title="Ativa/desativa bipagem contínua para marcar vários aparelhos na tabela">
             Bipar Lote: OFF
           </button>
 
-          <button class="btn btn-amber btn-sm" id="btnTopRadarAlert" onclick="switchTab('tab-radar6m')"
+          <button type="button" class="topbar-icon-btn" id="btnThemeToggle" onclick="toggleThemeMode()"
+            title="Alternar tema Claro / Escuro" aria-label="Alternar tema Claro ou Escuro">
+            <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="theme-icon-sun" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+
+          <button type="button" class="topbar-icon-btn topbar-bell-btn" id="btnTopRadarAlert"
+            onclick="switchTab('tab-radar6m')"
             title="Ver aparelhos perto de bater 6 meses ou pendentes de atualização">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
               <path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
-            <span id="lblTopRadarBtnText">Avisos 6m: 0</span>
+            <span class="topbar-bell-pill pulse-dot" id="lblTopRadarBtnText">0</span>
           </button>
 
-          <button class="btn btn-primary btn-sm" onclick="openItemModal(null)"><svg width="13" height="13"
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+          <button class="btn btn-primary btn-sm" style="height:36px; padding:0 13px;" onclick="openItemModal(null)"><svg
+              width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+              stroke-linecap="round">
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
             </svg>Novo Aparelho</button>
+
+          <!-- MENU DO USUÁRIO DSF COM HEADER GRADIENTE (#0F4C82 -> #1A73BF) -->
+          <div class="topbar-user-wrap" id="topbarUserMenuWrap">
+            <button type="button" class="topbar-user-trigger" onclick="toggleTopbarUserMenu(event)"
+              aria-haspopup="menu" aria-expanded="false" id="btnTopbarUserMenu">
+              <div class="user-avatar" id="topUserAvatar">LY</div>
+              <div class="user-chip-info">
+                <span class="user-chip-name" id="topUserName">Usuário</span>
+                <span class="user-chip-role" id="topUserRole">Administrador</span>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                style="color:var(--color-dsf-text-muted); flex-shrink:0;">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div class="topbar-user-dropdown" id="topbarUserDropdown" role="menu">
+              <div class="tud-header">
+                <div class="tud-header-avatar" id="tudUserAvatar">LY</div>
+                <div class="tud-header-meta">
+                  <strong id="tudUserName">Usuário LYDA</strong>
+                  <span id="tudUserEmail">operador@lyda.com.br</span>
+                </div>
+              </div>
+              <div class="tud-body">
+                <button type="button" class="tud-item" onclick="closeTopbarUserMenu(); openProfileModal();">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  <span>Meu Perfil &amp; Senha</span>
+                </button>
+                <button type="button" class="tud-item" onclick="toggleThemeMode(); closeTopbarUserMenu();">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                  </svg>
+                  <span id="lblTudThemeToggle">Alternar Tema Escuro</span>
+                </button>
+                <button type="button" class="tud-item" onclick="closeTopbarUserMenu(); switchTab('tab-servidor');">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="8" rx="2" />
+                    <rect x="2" y="14" width="20" height="8" rx="2" />
+                  </svg>
+                  <span>Servidor &amp; SharePoint</span>
+                </button>
+              </div>
+              <div class="tud-footer">
+                <button type="button" class="tud-item danger" onclick="closeTopbarUserMenu(); logoutUser();">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                  </svg>
+                  <span>Sair do Sistema</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -419,12 +531,22 @@
         <!-- =============================================================== -->
         <section id="tab-dashboard" class="tab-pane active">
 
-          <!-- CABEÇALHO DO DASHBOARD + CENTRAL DE RELATÓRIOS EM 1 CLIQUE -->
+          <!-- CABEÇALHO FLAGSHIP DSF + CENTRAL DE RELATÓRIOS EM 1 CLIQUE -->
           <div class="dash-hero-bar">
-            <div class="dash-hero-left">
-              <h2 class="dash-hero-title" id="lblDashWelcomeTitle">Parque de Equipamentos Abbott i-STAT</h2>
-              <p class="dash-hero-sub" id="lblDashWelcomeSub">Acompanhamento consolidado de analisadores, impressoras,
-                comodatos, estoque sede, cidades atendidas e ciclo semestral (6m).</p>
+            <div class="dash-hero-top-row">
+              <div class="dash-flagship-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 20V10" />
+                  <path d="M12 20V4" />
+                  <path d="M6 20v-6" />
+                </svg>
+              </div>
+              <div class="dash-hero-left">
+                <h2 class="dash-hero-title" id="lblDashWelcomeTitle">Parque de Equipamentos Abbott i-STAT</h2>
+                <p class="dash-hero-sub" id="lblDashWelcomeSub">Acompanhamento consolidado de analisadores, impressoras,
+                  comodatos, estoque sede, cidades atendidas e ciclo semestral (6m).</p>
+              </div>
             </div>
             <div class="dash-reports-bar">
               <div class="dash-reports-label">Relatórios Oficiais (A4 / PDF / Excel)</div>
@@ -908,7 +1030,7 @@
           <!-- BARRA RÁPIDA DE VISUALIZAÇÃO -->
           <div class="row-color-legend">
             <span class="rcl-title" id="lblEstoqueShowingCount">Mostrando 97 aparelhos:</span>
-            <span class="rcl-pill" style="background:#F3F4F6; color:#111827; border-color:#D1D5DB;"
+            <span class="rcl-pill"
               onclick="resetAllFilters()" title="Mostrar todos os aparelhos (Estoque LYDA + Hospitais)">
               Todos
             </span>
@@ -1279,9 +1401,9 @@
               </div>
 
               <!-- BARRA INLINE DE VÍNCULO RÁPIDO DE APARELHO DO ESTOQUE -->
-              <div id="divQuickLinkStockBar"
-                style="display:none; background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:8px; padding:12px; margin-bottom:12px;">
-                <div style="font-size:11.5px; font-weight:800; color:#1E3A8A; margin-bottom:8px;">
+              <div id="divQuickLinkStockBar" class="dsf-callout"
+                style="display:none; margin-bottom:12px;">
+                <div style="font-size:11.5px; font-weight:800; color:var(--color-dsf-primary-text); margin-bottom:8px;">
                   Vincular / Enviar Aparelho do Estoque da LYDA para este Hospital:
                 </div>
                 <div class="form-grid-4" style="margin-bottom:0;">
@@ -1397,7 +1519,7 @@
               <span>2. Seleção de Aparelhos para a Rota</span>
               <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                 <span id="badgeRoutePickerCount" class="badge"
-                  style="background:#1E3A8A; color:#FFFFFF; font-size:12px; font-weight:800; padding:5px 10px;">0
+                  style="background:var(--color-dsf-navy-dark); color:#FFFFFF; font-size:11.5px; font-weight:700; padding:5px 11px;">0
                   aparelho(s) selecionado(s)</span>
                 <button type="button" class="btn btn-primary btn-sm" onclick="applyRouteSelectedEquipments()">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
@@ -1551,11 +1673,11 @@
               </div>
             </div>
 
-            <div
-              style="margin-top:10px; background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:8px; padding:8px 12px; display:flex; align-items:center; gap:8px;">
-              <strong style="font-size:11.5px; color:#1E3A8A; white-space:nowrap;">Link Google Maps:</strong>
+            <div class="dsf-callout"
+              style="margin-top:10px; padding:8px 12px; display:flex; align-items:center; gap:8px;">
+              <strong style="font-size:11.5px; color:var(--color-dsf-primary-text); white-space:nowrap;">Link Google Maps:</strong>
               <input type="text" id="inpRouteGoogleMapsUrl" readonly
-                style="flex:1; background:#FFFFFF; font-size:11.5px;" />
+                style="flex:1; background:var(--color-dsf-surface); font-size:11.5px;" />
               <button class="btn btn-primary btn-sm" onclick="copyOnlyGoogleMapsUrl()">Copiar Link</button>
             </div>
           </div>
@@ -1840,7 +1962,7 @@
                   </div>
                 </div>
                 <textarea id="txtZplPreview" rows="4"
-                  style="width:100%; font-family:monospace; font-size:11px; background:#FFFFFF;"></textarea>
+                  style="width:100%; font-family:monospace; font-size:11px; background:var(--color-dsf-surface);"></textarea>
               </div>
             </div>
           </div>
@@ -1950,11 +2072,11 @@
 
               <!-- BARRA DE RESUMO DO CÁLCULO E DICA DE RECORTE -->
               <div class="zebra-preview-quickbar">
-                <div id="divZebraCalcBanner" style="font-size:11.5px; font-weight:800; color:#1E3A8A;">
+                <div id="divZebraCalcBanner" style="font-size:11.5px; font-weight:800; color:var(--color-dsf-primary-text);">
                   Cada Folha da Bobina (100×150 mm) imprime 10 mini-etiquetas de 46.0 × 27.2 mm com contorno para
                   recortar.
                 </div>
-                <div id="lblZebraSelectionSummary" style="font-size:11px; font-weight:700; color:#334155;">
+                <div id="lblZebraSelectionSummary" style="font-size:11px; font-weight:700; color:var(--color-dsf-text-secondary);">
                   Clique em qualquer posição da 1ª folha se quiser pular etiquetas já destacadas.
                 </div>
               </div>
@@ -2181,22 +2303,22 @@
                 <p style="margin:0 0 10px 0; color:var(--slate-600);">
                   Endereço de acesso para outros computadores e dispositivos conectados na mesma rede da LYDA:
                 </p>
-                <div
-                  style="display:grid; grid-template-columns: 1fr 130px; gap:12px; align-items:center; background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:8px; padding:12px;">
+                <div class="dsf-callout"
+                  style="display:grid; grid-template-columns: 1fr 130px; gap:12px; align-items:center;">
                   <div>
-                    <div style="font-size:11px; font-weight:800; color:#1E3A8A; margin-bottom:4px;">LINK DE ACESSO NA
+                    <div style="font-size:11px; font-weight:800; color:var(--color-dsf-primary-text); margin-bottom:4px;">LINK DE ACESSO NA
                       REDE DA LYDA:</div>
                     <div style="display:flex; gap:6px; margin-bottom:8px;">
                       <input type="text" id="inpServerNetworkUrl" readonly
-                        style="flex:1; font-size:15px; font-weight:800; color:#1E40AF; background:#FFFFFF;" />
+                        style="flex:1; font-size:14px; font-weight:800; color:var(--color-dsf-primary-text); background:var(--color-dsf-surface);" />
                       <button class="btn btn-primary" onclick="copyServerNetworkUrl()">Copiar Link</button>
                     </div>
                     <div style="font-size:11px; color:var(--slate-600);" id="lblAllServerUrls"></div>
                   </div>
                   <div
-                    style="text-align:center; background:#FFFFFF; padding:6px; border-radius:6px; border:1px solid var(--slate-200);">
+                    style="text-align:center; background:#FFFFFF; padding:6px; border-radius:10px; border:1px solid var(--slate-200);">
                     <img id="imgServerUrlQr" src="" alt="QR Code Servidor" style="width:105px; height:105px;" />
-                    <div style="font-size:9px; font-weight:700; color:var(--slate-700);">Abrir no Celular (Wi-Fi)</div>
+                    <div style="font-size:9px; font-weight:700; color:#334155;">Abrir no Celular (Wi-Fi)</div>
                   </div>
                 </div>
               </div>
@@ -2229,8 +2351,7 @@
                   </div>
                 </div>
 
-                <div
-                  style="background:var(--emerald-soft); border:1px solid var(--emerald-border); border-radius:6px; padding:10px; margin-bottom:12px; font-size:12px;">
+                <div class="dsf-callout-success" style="margin-bottom:12px;">
                   <strong>Último Envio p/ SharePoint:</strong> <span id="lblLastSharepointBackupInfo">Ainda não
                     enviado</span>
                 </div>
@@ -2293,11 +2414,19 @@
   <!-- MODAL "PRIMEIRO ACESSO — TROCA OBRIGATÓRIA DE SENHA"                  -->
   <!-- ===================================================================== -->
   <div class="modal-backdrop force-password-backdrop" id="forceChangePasswordModalBackdrop">
-    <div class="modal-dialog" style="max-width: 500px;">
-      <div class="modal-header" style="background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%);">
-        <div>
-          <h2>Primeiro Acesso — Troca Obrigatória de Senha</h2>
-          <div class="sub">Defina sua nova senha pessoal para desbloquear o sistema</div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" style="max-width: 500px;">
+      <div class="modal-header">
+        <div class="modal-header-title-wrap">
+          <div class="modal-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <div>
+            <h2>Primeiro Acesso — Troca Obrigatória de Senha</h2>
+            <div class="sub">Defina sua nova senha pessoal para desbloquear o sistema</div>
+          </div>
         </div>
       </div>
       <div class="modal-body" style="padding: 20px 22px;">
@@ -2411,12 +2540,20 @@
   <!-- ===================================================================== -->
   <!-- MODAL "MEU PERFIL & ALTERAR SENHA"                                    -->
   <!-- ===================================================================== -->
-  <div class="modal-backdrop" id="profileModalBackdrop">
-    <div class="modal-dialog" style="max-width: 560px;">
+  <div class="modal-backdrop" id="profileModalBackdrop" onclick="if(event.target===this) closeProfileModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" style="max-width: 580px;">
       <div class="modal-header">
-        <div>
-          <h2>Meu Perfil & Senha de Acesso</h2>
-          <div class="sub">Personalize seus dados de operador e altere sua senha</div>
+        <div class="modal-header-title-wrap">
+          <div class="modal-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </div>
+          <div>
+            <h2>Meu Perfil &amp; Senha de Acesso</h2>
+            <div class="sub">Personalize seus dados de operador e altere sua senha</div>
+          </div>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="closeProfileModal()">Fechar</button>
       </div>
@@ -2494,16 +2631,28 @@
   <!-- ===================================================================== -->
   <!-- MEGA MODAL DE EDIÇÃO / MOVIMENTAÇÃO DO APARELHO i-STAT                -->
   <!-- ===================================================================== -->
-  <div class="modal-backdrop" id="itemModalBackdrop">
-    <div class="modal-dialog">
+  <div class="modal-backdrop" id="itemModalBackdrop" onclick="if(event.target===this) closeItemModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
       <div class="modal-header">
-        <div>
-          <h2 id="lblModalTitle">Ficha do Aparelho i-STAT</h2>
-          <div class="sub" id="lblModalSubtitle">Controle de Estoque, Endereço p/ Rota e Ciclo de Atualização de 6 em 6
-            Meses</div>
+        <div class="modal-header-title-wrap">
+          <div class="modal-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="9" y="9" width="6" height="6" />
+              <line x1="9" y1="1" x2="9" y2="4" />
+              <line x1="15" y1="1" x2="15" y2="4" />
+              <line x1="9" y1="20" x2="9" y2="23" />
+              <line x1="15" y1="20" x2="15" y2="23" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="lblModalTitle">Ficha do Aparelho i-STAT</h2>
+            <div class="sub" id="lblModalSubtitle">Controle de Estoque, Endereço p/ Rota e Ciclo de Atualização de 6 em 6
+              Meses</div>
+          </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px;">
-          <span class="badge badge-sem-data" id="badgeModalCycle" style="font-size:12px; padding:5px 10px;">Ciclo
+          <span class="badge badge-sem-data" id="badgeModalCycle" style="font-size:11.5px; padding:4px 10px; background:rgba(255,255,255,0.18); color:#ffffff; border-color:rgba(255,255,255,0.28);">Ciclo
             6m</span>
           <button class="btn btn-secondary btn-sm" onclick="closeItemModal()">Fechar [ESC]</button>
         </div>
@@ -2621,7 +2770,7 @@
               </div>
               <div class="form-group">
                 <label>Próxima Atualização (+6m):</label>
-                <input type="text" id="inpModalProxAtt" readonly style="font-weight:800; background:#FFFFFF;" />
+                <input type="text" id="inpModalProxAtt" readonly style="font-weight:800; background:var(--color-dsf-surface);" />
               </div>
               <div class="form-group">
                 <label>Versão CLEW / JAMS:</label>
@@ -2670,7 +2819,7 @@
                 <select id="selModalCondicao"></select>
               </div>
               <div class="form-group">
-                <label style="color:#BE123C;">Defeito Apresentado (opcional):</label>
+                <label style="color:var(--color-dsf-danger-text);">Defeito Apresentado (opcional):</label>
                 <input type="text" id="inpModalDefeito" placeholder="Ex: Erro de calibração, visor quebrado..." />
               </div>
               <div class="form-group">
@@ -2858,12 +3007,20 @@
   <!-- ===================================================================== -->
   <!-- MODAL DE AÇÃO EM LOTE                                                 -->
   <!-- ===================================================================== -->
-  <div class="modal-backdrop" id="batchModalBackdrop">
-    <div class="modal-dialog" style="max-width: 640px;">
+  <div class="modal-backdrop" id="batchModalBackdrop" onclick="if(event.target===this) closeBatchModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" style="max-width: 640px;">
       <div class="modal-header">
-        <div>
-          <h2 id="lblBatchModalTitle">Operação em Lote</h2>
-          <div class="sub" id="lblBatchModalSub">Aplicar a todos os aparelhos selecionados</div>
+        <div class="modal-header-title-wrap">
+          <div class="modal-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="lblBatchModalTitle">Operação em Lote</h2>
+            <div class="sub" id="lblBatchModalSub">Aplicar a todos os aparelhos selecionados</div>
+          </div>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="closeBatchModal()">Fechar</button>
       </div>
@@ -2878,21 +3035,23 @@
   <!-- ===================================================================== -->
   <!-- MODAL DO TERMO DE ENTREGA / SUBSTITUIÇÃO DE EQUIPAMENTO (TIMBRE LYDA)  -->
   <!-- ===================================================================== -->
-  <div class="modal-backdrop" id="modalTermoTrocaBackdrop">
-    <div class="modal-dialog" style="max-width: 680px;">
+  <div class="modal-backdrop" id="modalTermoTrocaBackdrop" onclick="if(event.target===this) closeTermoTrocaModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" style="max-width: 680px;">
       <div class="modal-header">
-        <div>
-          <h2 style="display:flex; align-items:center; gap:8px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+        <div class="modal-header-title-wrap">
+          <div class="modal-header-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
               <polyline points="14 2 14 8 20 8" />
               <line x1="16" y1="13" x2="8" y2="13" />
               <line x1="16" y1="17" x2="8" y2="17" />
             </svg>
-            Termo de Entrega / Substituição de Equipamento
-          </h2>
-          <div class="sub">Gera documento A4 no Timbre Oficial da LYDA com códigos de barras escaneáveis para bipe</div>
+          </div>
+          <div>
+            <h2>Termo de Entrega / Substituição de Equipamento</h2>
+            <div class="sub">Gera documento A4 no Timbre Oficial da LYDA com códigos de barras escaneáveis para bipe</div>
+          </div>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closeTermoTrocaModal()">Fechar [ESC]</button>
       </div>
@@ -2900,20 +3059,19 @@
       <div class="modal-body">
         <input type="hidden" id="hidTermoIdx" value="" />
 
-        <div
-          style="background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12px; color:#1E3A8A; line-height:1.5;">
+        <div class="dsf-callout" style="margin-bottom:14px;">
           <strong>Timbre Profissional LYDA:</strong> Este documento gera os códigos de barras Code 128 tanto do aparelho
           entregue quanto do aparelho substituído/retirado, permitindo conferência e bipe óptico imediato no hospital.
         </div>
 
         <div class="form-grid-2">
           <div class="form-group">
-            <label style="color:#1D4ED8; font-weight:800;">Número de Série Entregue (Novo S/N) *:</label>
+            <label style="color:var(--color-dsf-primary-text); font-weight:800;">Número de Série Entregue (Novo S/N) *:</label>
             <input type="text" id="inpTermoSerialNovo" placeholder="Ex: 400171"
               style="font-weight:800; font-size:14px;" />
           </div>
           <div class="form-group">
-            <label style="color:#B45309; font-weight:800;">Número de Série Substituído (Antigo S/N):</label>
+            <label style="color:var(--color-dsf-warning-text); font-weight:800;">Número de Série Substituído (Antigo S/N):</label>
             <input type="text" id="inpTermoSerialAntigo" placeholder="Ex: 400170 (opcional em entregas novas)"
               style="font-weight:800; font-size:14px;" />
           </div>
@@ -2970,12 +3128,12 @@
 
         <div class="form-group">
           <label
-            style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:600; color:#111827; margin-top:4px;">
+            style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:600; color:var(--color-dsf-text); margin-top:4px;">
             <input type="checkbox" id="chkTermoAutoSwapDb" checked />
             <span>Realizar troca automática no estoque (alocar Novo S/N no hospital e recolher Antigo S/N)</span>
           </label>
           <label
-            style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:600; color:#111827; margin-top:4px;">
+            style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; font-weight:600; color:var(--color-dsf-text); margin-top:4px;">
             <input type="checkbox" id="chkTermoSaveAttachment" checked />
             <span>Salvar e anexar cópia deste Termo na ficha dos aparelhos envolvidos</span>
           </label>
@@ -2999,7 +3157,7 @@
 
   <div id="lydaDatePickerPopover" class="lyda-datepicker-popover"></div>
   <div id="toastContainer"></div>
-  <script src="/static/app.js?v=20261116_v3"></script>
+  <script src="/static/app.js?v=20261203_dsf1"></script>
 </body>
 
 </html>

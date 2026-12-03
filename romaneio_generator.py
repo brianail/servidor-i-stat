@@ -184,27 +184,27 @@ def generate_termo_substituicao_html(
     .no-print-bar {{
       max-width: 800px;
       margin: 0 auto 16px auto;
-      background: #0F172A;
+      background: #0F4C82;
       color: #FFFFFF;
       padding: 12px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 12px rgba(15, 76, 130, 0.22);
     }}
     .no-print-bar button {{
-      background: #2563EB;
+      background: #1A73BF;
       color: #FFFFFF;
       border: none;
       padding: 9px 18px;
       font-size: 13.5px;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
     }}
     .no-print-bar button:hover {{
-      background: #1D4ED8;
+      background: #0B355C;
     }}
     .page-sheet {{
       max-width: 800px;
@@ -225,17 +225,17 @@ def generate_termo_substituicao_html(
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      border-bottom: 1.5px solid #CBD5E1;
+      border-bottom: 2px solid #1A73BF;
       padding-bottom: 10px;
       margin-bottom: 16px;
     }}
     .timbre-title {{
-      border-left: 1.5px solid #94A3B8;
+      border-left: 2px solid #1A73BF;
       padding-left: 16px;
       text-align: right;
       font-size: 15px;
-      font-weight: 700;
-      color: #1F2937;
+      font-weight: 800;
+      color: #0F4C82;
       letter-spacing: -0.2px;
     }}
     .timbre-subtitle {{
@@ -282,7 +282,7 @@ def generate_termo_substituicao_html(
     .bullet-dot {{
       font-size: 18px;
       line-height: 1;
-      color: #2563EB;
+      color: #1A73BF;
       font-weight: 900;
     }}
     .barcode-container {{
@@ -607,26 +607,26 @@ def generate_and_open_romaneio(
     .toolbar {{
       max-width: 820px;
       margin: 0 auto 16px auto;
-      background: #0F172A;
+      background: #0F4C82;
       color: #FFFFFF;
       padding: 12px 18px;
-      border-radius: 6px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }}
     .toolbar button {{
-      background: #2563EB;
+      background: #1A73BF;
       color: #FFFFFF;
       border: none;
       padding: 10px 18px;
       font-size: 14px;
       font-weight: 700;
-      border-radius: 4px;
+      border-radius: 8px;
       cursor: pointer;
     }}
     .toolbar button:hover {{
-      background: #1D4ED8;
+      background: #0B355C;
     }}
     .sheet {{
       max-width: 820px;
@@ -645,12 +645,12 @@ def generate_and_open_romaneio(
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      border-bottom: 1.5px solid #CBD5E1;
+      border-bottom: 2px solid #1A73BF;
       padding-bottom: 12px;
       margin-bottom: 20px;
     }}
     .timbre-title {{
-      border-left: 1.5px solid #94A3B8;
+      border-left: 2px solid #1A73BF;
       padding-left: 16px;
       text-align: right;
     }}
@@ -658,7 +658,7 @@ def generate_and_open_romaneio(
       margin: 0;
       font-size: 16px;
       font-weight: 800;
-      color: #0F172A;
+      color: #0F4C82;
       text-transform: uppercase;
     }}
     .timbre-title p {{
@@ -698,8 +698,8 @@ def generate_and_open_romaneio(
     h2.sec-title {{
       font-size: 12.5px;
       text-transform: uppercase;
-      color: #0F172A;
-      border-left: 4px solid #2563EB;
+      color: #0F4C82;
+      border-left: 4px solid #1A73BF;
       padding-left: 8px;
       margin: 16px 0 8px 0;
     }}
@@ -710,7 +710,7 @@ def generate_and_open_romaneio(
       margin-bottom: 14px;
     }}
     th {{
-      background: #0F172A;
+      background: #0F4C82;
       color: #FFFFFF;
       text-align: left;
       padding: 7px 10px;
@@ -724,11 +724,11 @@ def generate_and_open_romaneio(
       vertical-align: middle;
     }}
     .badge-tipo {{
-      background: #EFF6FF;
-      color: #1E40AF;
-      border: 1px solid #BFDBFE;
-      padding: 2px 6px;
-      border-radius: 3px;
+      background: rgba(26, 115, 191, 0.12);
+      color: #0F4C82;
+      border: 1px solid rgba(26, 115, 191, 0.30);
+      padding: 2px 7px;
+      border-radius: 999px;
       font-weight: 700;
       font-size: 10.5px;
     }}

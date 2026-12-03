@@ -78,13 +78,10 @@ async function loadBootstrapData(preserveSelection = true) {
     const data = await res.json();
     if (!data.ok) return;
 
-    const darkSurfaceLogo = data.logo_white_data_uri || data.logo_data_uri;
-    if (darkSurfaceLogo) {
-      const topLogo = document.getElementById("logoContainer");
-      if (topLogo) topLogo.innerHTML = `<img src="${darkSurfaceLogo}" alt="LYDA" />`;
-      const loginLogo = document.getElementById("loginLogoContainer");
-      if (loginLogo) loginLogo.innerHTML = `<img src="${darkSurfaceLogo}" alt="LYDA" />`;
-    }
+    APP_STATE.logo_data_uri = data.logo_data_uri || "";
+    APP_STATE.logo_white_data_uri = data.logo_white_data_uri || data.logo_data_uri || "";
+    APP_STATE.timbre_logo_data_uri = data.timbre_logo_data_uri || data.logo_data_uri || "";
+    updateBrandLogosForTheme();
 
     if (!data.authenticated) {
       APP_STATE.authenticated = false;
@@ -106,8 +103,10 @@ async function loadBootstrapData(preserveSelection = true) {
     APP_STATE.kpis = data.kpis || {};
     APP_STATE.config = data.config || {};
     APP_STATE.server_info = data.server_info || {};
-    APP_STATE.logo_data_uri = data.logo_data_uri || "";
+    APP_STATE.logo_data_uri = data.logo_data_uri || APP_STATE.logo_data_uri || "";
+    APP_STATE.logo_white_data_uri = data.logo_white_data_uri || APP_STATE.logo_white_data_uri || APP_STATE.logo_data_uri || "";
     APP_STATE.timbre_logo_data_uri = data.timbre_logo_data_uri || data.logo_data_uri || "";
+    updateBrandLogosForTheme();
 
     if (!preserveSelection) {
       APP_STATE.selectedIndices.clear();
@@ -422,15 +421,26 @@ async function submitForceChangePassword(e) {
 function renderCurrentUserTopbar() {
   const u = APP_STATE.current_user || {};
   const isAdmin = u.role === "ADMIN";
+  const initials = u.initials || "LY";
+  const cleanName = formatCleanTitleCase(u.nome || u.username || "Usuário");
+  const roleLabel = isAdmin ? "Administrador" : "Operador i-STAT";
 
   const avatar = document.getElementById("topUserAvatar");
   if (avatar) {
-    avatar.innerText = u.initials || "LY";
-    avatar.style.background = u.avatar_color || "#2563EB";
+    avatar.innerText = initials;
+    avatar.style.background = u.avatar_color || "linear-gradient(135deg, #0F4C82 0%, #1A73BF 100%)";
   }
-  const cleanName = formatCleanTitleCase(u.nome || u.username || "Usuário");
-  document.getElementById("topUserName").innerText = cleanName;
-  document.getElementById("topUserRole").innerText = isAdmin ? "Administrador" : "Operador i-STAT";
+  const elTopName = document.getElementById("topUserName");
+  const elTopRole = document.getElementById("topUserRole");
+  if (elTopName) elTopName.innerText = cleanName;
+  if (elTopRole) elTopRole.innerText = roleLabel;
+
+  const tudAv = document.getElementById("tudUserAvatar");
+  const tudNm = document.getElementById("tudUserName");
+  const tudEm = document.getElementById("tudUserEmail");
+  if (tudAv) tudAv.innerText = initials;
+  if (tudNm) tudNm.innerText = cleanName;
+  if (tudEm) tudEm.innerText = u.email || `${u.username || "operador"} • ${roleLabel}`;
 
   // Mostra/Oculta aba de Admin de Usuários & Logs conforme perfil
   const tabAdminBtn = document.getElementById("navTabAdminUsers");
@@ -523,7 +533,7 @@ function renderAdminUsersAndLogsTab() {
               <div class="user-avatar" style="width:26px; height:26px; font-size:10px; background:${escapeHtml(usr.avatar_color || '#2563EB')};">${escapeHtml(usr.initials || 'U')}</div>
               <div>
                 <div style="font-weight:800;">${escapeHtml(usr.nome)}</div>
-                <div style="font-size:11px; color:#64748B;">Login: <strong>${escapeHtml(usr.username)}</strong></div>
+                <div style="font-size:11px; color:var(--color-dsf-text-muted);">Login: <strong>${escapeHtml(usr.username)}</strong></div>
               </div>
             </div>
           </td>
@@ -531,7 +541,7 @@ function renderAdminUsersAndLogsTab() {
           <td>${escapeHtml(usr.cargo || "-")}</td>
           <td>${escapeHtml(usr.setor || "-")}</td>
           <td>${activeBadge}</td>
-          <td style="font-size:11px; color:#475569;">${escapeHtml(usr.last_login || "Nunca acessou")}</td>
+          <td style="font-size:11px; color:var(--color-dsf-text-muted);">${escapeHtml(usr.last_login || "Nunca acessou")}</td>
           <td style="text-align:right; white-space:nowrap;">
             <button class="btn btn-primary btn-sm" onclick="editUserInAdminForm('${escapeHtml(usr.username)}')">Editar / Senha</button>
             <button class="btn btn-danger btn-sm" onclick="deleteUserByAdmin('${escapeHtml(usr.username)}')">Excluir</button>
@@ -669,11 +679,11 @@ function renderAuditLogsTable() {
         <td style="white-space:nowrap; font-weight:700;">${escapeHtml(lg.timestamp)}</td>
         <td>
           <strong>${escapeHtml(lg.user_nome)}</strong>
-          <span style="font-size:10px; color:#64748B; display:block;">${escapeHtml(lg.user_role)} • IP: ${escapeHtml(lg.ip_address)}</span>
+          <span style="font-size:10px; color:var(--color-dsf-text-muted); display:block;">${escapeHtml(lg.user_role)} • IP: ${escapeHtml(lg.ip_address)}</span>
         </td>
         <td>${sevBadge}</td>
-        <td style="font-weight:800; color:#0F172A;">${escapeHtml(lg.action)}</td>
-        <td style="font-family:monospace; font-weight:700; color:#1E40AF;">${escapeHtml(lg.target)}</td>
+        <td style="font-weight:700; color:var(--color-dsf-text);">${escapeHtml(lg.action)}</td>
+        <td style="font-family:monospace; font-weight:700; color:var(--color-dsf-primary-text);">${escapeHtml(lg.target)}</td>
         <td>${escapeHtml(lg.details)}</td>
         <td style="text-align:right;">
           ${canDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteSingleAuditLog('${escapeHtml(lg.id)}')">Excluir</button>` : `-`}
@@ -858,11 +868,15 @@ function renderKpis() {
   if (bRadar) bRadar.innerText = totalNeed6m;
 
   const lblTopRadar = document.getElementById("lblTopRadarBtnText");
+  const btnTopRadar = document.getElementById("btnTopRadarAlert");
   if (lblTopRadar) {
     const urgent = (k.ciclo_vencendo || 0) + (k.ciclo_vencida || 0);
-    lblTopRadar.innerText = urgent > 0
-      ? `Alerta 6 Meses: ${urgent} (${totalNeed6m} pend.)`
-      : `Atualizações 6m: ${totalNeed6m}`;
+    lblTopRadar.innerText = totalNeed6m > 99 ? "99+" : String(totalNeed6m);
+    if (btnTopRadar) {
+      btnTopRadar.title = urgent > 0
+        ? `Alerta 6 Meses: ${urgent} urgente(s) (${totalNeed6m} pendentes no total)`
+        : `Atualizações 6 Meses: ${totalNeed6m} pendente(s)`;
+    }
   }
 
   // Banner Inteligente de Aviso de 6 Meses no topo do Estoque
@@ -1141,14 +1155,14 @@ function renderItemsTable() {
       const subGrp = classifyStockSubgroup(it);
       const attEstUp = String(it.ATUALIZADO_NO_ESTOQUE || "").toUpperCase();
       if (subGrp === "NOVOS") {
-        cliPrimaryHtml = `<span style="color:#111827; font-weight:600;">ESTOQUE LYDA — NOVOS</span>`;
+        cliPrimaryHtml = `<span style="color:var(--color-dsf-text); font-weight:600;">ESTOQUE LYDA — NOVOS</span>`;
         cliSubHtml = `Sede LYDA • <strong>Equipamento Novo</strong>`;
         addrPrimary = lydaHqAddr;
         addrSub = "PORTO ALEGRE / RS";
         sitText = attEstUp.includes("SIM") ? "ESTOQUE NOVO (ATUALIZADO)" : "ESTOQUE LYDA — NOVO";
         sitBadgeClass = "badge-em-dia";
       } else if (subGrp === "USADOS") {
-        cliPrimaryHtml = `<span style="color:#111827; font-weight:600;">ESTOQUE LYDA — USADOS</span>`;
+        cliPrimaryHtml = `<span style="color:var(--color-dsf-text); font-weight:600;">ESTOQUE LYDA — USADOS</span>`;
         cliSubHtml = `Sede LYDA • <strong>Disponível no Estoque</strong>`;
         addrPrimary = lydaHqAddr;
         addrSub = "PORTO ALEGRE / RS";
@@ -1157,12 +1171,12 @@ function renderItemsTable() {
       } else {
         const stUp = String(it.STATUS || "").toUpperCase();
         if (stUp.includes("DEVOLVIDO")) {
-          cliPrimaryHtml = `<span style="color:#111827; font-weight:600;">DEVOLVIDO AO ESTOQUE LYDA</span>`;
+          cliPrimaryHtml = `<span style="color:var(--color-dsf-text); font-weight:600;">DEVOLVIDO AO ESTOQUE LYDA</span>`;
           cliSubHtml = `Ex-Cliente: <strong>${escapeHtml(it.CLIENTE || "-")}</strong>`;
           sitText = "DEVOLVIDO / EMPRÉSTIMO";
           sitBadgeClass = "badge-vencendo";
         } else {
-          cliPrimaryHtml = `<span style="color:#111827; font-weight:600;">ESTOQUE LYDA — EM BACKUP</span>`;
+          cliPrimaryHtml = `<span style="color:var(--color-dsf-text); font-weight:600;">ESTOQUE LYDA — EM BACKUP</span>`;
           cliSubHtml = `Alocado em: <strong>${escapeHtml(it.CLIENTE || "-")}</strong>`;
           sitText = "EM BACKUP";
           sitBadgeClass = "badge-vencendo";
@@ -1187,7 +1201,7 @@ function renderItemsTable() {
         <td>
           <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
             ${getTipoBadgeHtml(it.TIPO)}
-            <span style="font-family:monospace; font-weight:700; font-size:12.5px; color:#111827;">${escapeHtml(it.CODIGO)}</span>
+            <span style="font-family:monospace; font-weight:700; font-size:12.5px; color:var(--color-dsf-text);">${escapeHtml(it.CODIGO)}</span>
             ${attInlineHtml}
           </div>
           ${it.KIT_ANALISADOR ? `<div class="cell-sub">Kit: ${escapeHtml(it.KIT_ANALISADOR)}</div>` : ""}
@@ -1197,7 +1211,7 @@ function renderItemsTable() {
           <div class="cell-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${cliSubHtml}</div>
         </td>
         <td style="max-width:165px;">
-          <div style="color:#334155; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(addrPrimary)}">${escapeHtml(addrPrimary)}</div>
+          <div style="color:var(--color-dsf-text-secondary); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(addrPrimary)}">${escapeHtml(addrPrimary)}</div>
           <div class="cell-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(addrSub)}</div>
         </td>
         <td style="max-width:165px;">
@@ -1405,7 +1419,7 @@ function renderRadar6mTable() {
               <div class="cell-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(it.CIDADE || "-")} / ${escapeHtml(it.UF || "-")} • Setor: ${escapeHtml(it.SETOR || "-")}</div>
             </td>
             <td style="max-width:160px;">
-              <div style="font-size:12px; color:#334155; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(it.ENDERECO)}">${escapeHtml(it.ENDERECO || "-")}</div>
+              <div style="font-size:12px; color:var(--color-dsf-text-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(it.ENDERECO)}">${escapeHtml(it.ENDERECO || "-")}</div>
               <div class="cell-sub" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">CEP: ${escapeHtml(it.CEP || "-")}</div>
             </td>
             <td>${getCycleProgressCellHtml(it)}</td>
@@ -1797,7 +1811,7 @@ function renderModalAttachments(attachments, itemIdx) {
 
   if (itemIdx == null) {
     container.innerHTML = `
-      <div style="padding:10px 14px; font-size:12px; color:#64748B; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:6px; text-align:center;">
+      <div style="padding:12px 14px; font-size:12px; color:var(--color-dsf-text-muted); background:var(--color-dsf-surface-2); border:1px dashed var(--color-dsf-border-light); border-radius:10px; text-align:center;">
         Salve o cadastro do aparelho primeiro para poder anexar documentos e fotos.
       </div>
     `;
@@ -1806,7 +1820,7 @@ function renderModalAttachments(attachments, itemIdx) {
 
   if (!list.length) {
     container.innerHTML = `
-      <div style="padding:14px; font-size:12px; color:#64748B; background:#F8FAFC; border:1px dashed #CBD5E1; border-radius:6px; text-align:center;">
+      <div style="padding:14px; font-size:12px; color:var(--color-dsf-text-muted); background:var(--color-dsf-surface-2); border:1px dashed var(--color-dsf-border-light); border-radius:10px; text-align:center;">
         Nenhum documento ou foto anexado a este aparelho ainda.<br/>
         Clique em <strong>+ Anexar Documento / Foto</strong> para enviar termos assinados, fotos ou romaneios (PDF/PNG/JPG).
       </div>
@@ -3107,7 +3121,7 @@ function renderSelectedClientLinkedItems() {
             <td>
               <div style="display:flex; align-items:center; gap:6px;">
                 ${getTipoBadgeHtml(it.TIPO)}
-                <span style="font-family:monospace; font-weight:800; font-size:13px; color:#0F172A;">${escapeHtml(it.CODIGO)}</span>
+                <span style="font-family:monospace; font-weight:800; font-size:13px; color:var(--color-dsf-text);">${escapeHtml(it.CODIGO)}</span>
               </div>
               ${it.KIT_ANALISADOR ? `<div class="cell-sub">Kit: ${escapeHtml(it.KIT_ANALISADOR)}</div>` : ""}
             </td>
@@ -3133,7 +3147,7 @@ function renderSelectedClientLinkedItems() {
               </div>
             </td>
             <td style="max-width:145px;">
-              <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11.5px; color:#475569;" title="${escapeHtml(obsText)}">${escapeHtml(obsText || "-")}</div>
+              <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11.5px; color:var(--color-dsf-text-muted);" title="${escapeHtml(obsText)}">${escapeHtml(obsText || "-")}</div>
             </td>
             <td style="text-align:right; white-space:nowrap;" onclick="event.stopPropagation()">
               <button class="btn btn-secondary btn-sm" style="height:26px; padding:0 7px; font-size:11px;" onclick="openItemModal(${idx})">Ficha</button>
@@ -3144,8 +3158,8 @@ function renderSelectedClientLinkedItems() {
       }).join("")
     : `
       <tr>
-        <td colspan="6" style="text-align:center; padding:32px 16px; color:#64748B;">
-          <div style="font-weight:700; color:#334155; margin-bottom:4px;">Nenhum aparelho vinculado a este hospital no momento.</div>
+        <td colspan="6" style="text-align:center; padding:32px 16px; color:var(--color-dsf-text-muted);">
+          <div style="font-weight:700; color:var(--color-dsf-text); margin-bottom:4px;">Nenhum aparelho vinculado a este hospital no momento.</div>
           <div style="font-size:11.5px; margin-bottom:10px;">Clique no botão abaixo para vincular um aparelho disponível no Estoque da LYDA.</div>
           <button class="btn btn-primary btn-sm" onclick="toggleQuickLinkStockBar(true)">+ Vincular Aparelho do Estoque</button>
         </td>
@@ -3491,13 +3505,13 @@ function renderRouteEquipmentPicker() {
             <td style="text-align:center;" onclick="event.stopPropagation()">
               <input type="checkbox" id="chkRouteItem_${idx}" ${isChecked ? "checked" : ""} onchange="toggleRoutePickerItem(${idx}, this.checked)" />
             </td>
-            <td style="font-weight:800; font-family:monospace; color:#1E40AF;">${escapeHtml(it.CODIGO || "-")}</td>
+            <td style="font-weight:800; font-family:monospace; color:var(--color-dsf-primary-text);">${escapeHtml(it.CODIGO || "-")}</td>
             <td>${escapeHtml(it.TIPO || "ANALISADOR")}</td>
             <td style="font-weight:700;">${escapeHtml(it.CLIENTE || "-")}</td>
             <td>${escapeHtml(it.SETOR || "-")}</td>
             <td>${escapeHtml(it.ULTIMA_ATUALIZACAO || "-")}</td>
             <td>${sitBadge}</td>
-            <td style="font-size:11px; color:#475569;">${escapeHtml(it.STATUS || "ATIVO")}</td>
+            <td style="font-size:11px; color:var(--color-dsf-text-muted);">${escapeHtml(it.STATUS || "ATIVO")}</td>
           </tr>
         `;
       }).join("")
@@ -3731,18 +3745,18 @@ function renderRouteStopsTable() {
         const setoresTxt = (Array.isArray(st.SETORES) && st.SETORES.length ? st.SETORES.join(", ") : st.SETORES_RESUMO) || "";
         const contatoTxt = st.CONTATO_LOCAL || "";
         const mapsLink = st._maps_single_url
-          ? `<a href="${escapeHtml(st._maps_single_url)}" target="_blank" style="color:#1D4ED8; font-weight:700; text-decoration:none;">Maps</a>`
+          ? `<a href="${escapeHtml(st._maps_single_url)}" target="_blank" style="color:var(--color-dsf-primary-text); font-weight:700; text-decoration:none;">Maps</a>`
           : "";
         const wazeLink = st._waze_single_url
-          ? `<a href="${escapeHtml(st._waze_single_url)}" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none;">Waze</a>`
+          ? `<a href="${escapeHtml(st._waze_single_url)}" target="_blank" style="color:var(--color-dsf-primary); font-weight:700; text-decoration:none;">Waze</a>`
           : "";
         const navLinks = [mapsLink, wazeLink].filter(Boolean).join(" · ");
 
         return `
           <tr class="${isSel ? "row-selected" : ""}" style="cursor:pointer;" onclick="selectRouteStop(${idx})">
-            <td style="font-weight:800; color:#1E40AF;">#${idx + 1}</td>
+            <td style="font-weight:800; color:var(--color-dsf-primary-text);">#${idx + 1}</td>
             <td>
-              <div style="font-weight:700; color:#0F172A;">${escapeHtml(st.CLIENTE)}</div>
+              <div style="font-weight:700; color:var(--color-dsf-text);">${escapeHtml(st.CLIENTE)}</div>
               <div class="cell-sub">${escapeHtml(cidUf || "RS")}${setoresTxt ? ` • Setor: ${escapeHtml(setoresTxt)}` : ""}</div>
             </td>
             <td>
@@ -3750,7 +3764,7 @@ function renderRouteStopsTable() {
               ${contatoTxt ? `<div class="cell-sub">Contato: ${escapeHtml(contatoTxt)}</div>` : ""}
             </td>
             <td style="white-space:nowrap;">
-              <div style="font-weight:700; color:#1D4ED8;">${escapeHtml(legTxt)}</div>
+              <div style="font-weight:700; color:var(--color-dsf-primary-text);">${escapeHtml(legTxt)}</div>
               ${navLinks ? `<div class="cell-sub">${navLinks}</div>` : ""}
             </td>
             <td style="text-align:center; font-weight:800;">${st.ITEMS_COUNT || (st.ITEMS || []).length}</td>
@@ -4184,9 +4198,9 @@ function renderExecutiveDashboard() {
     });
 
     const typeSegs = [
-      { label: "Analisador", sub: "Analisadores i-STAT", count: cntAna, color: "#2563EB", jump: "null, null, 'ANALISADOR'" },
-      { label: "Impressora", sub: "Impressoras de bancada", count: cntImp, color: "#7C3AED", jump: "null, null, 'IMPRESSORA'" },
-      { label: "Simulador", sub: "Simuladores eletrônicos", count: cntSim, color: "#0D9488", jump: "null, null, 'SIMULADOR'" },
+      { label: "Analisador", sub: "Analisadores i-STAT", count: cntAna, color: "#1A73BF", jump: "null, null, 'ANALISADOR'" },
+      { label: "Impressora", sub: "Impressoras de bancada", count: cntImp, color: "#0F4C82", jump: "null, null, 'IMPRESSORA'" },
+      { label: "Simulador", sub: "Simuladores eletrônicos", count: cntSim, color: "#16A34A", jump: "null, null, 'SIMULADOR'" },
       { label: "Downloader", sub: "Downloaders de dados", count: cntDwl, color: "#F59E0B", jump: "null, null, 'DOWNLOADER'" },
     ];
 
@@ -4195,13 +4209,13 @@ function renderExecutiveDashboard() {
       segments = typeSegs;
     } else {
       segments = [
-        { label: "Em Hospitais — Comodato", sub: "Patrimônio LYDA em operação", count: g.com, color: "#0284C7", jump: "'ATIVO', 'COMODATO'" },
-        { label: "Em Hospitais — Venda", sub: "Vendidos e em uso nos clientes", count: g.vnd, color: "#6366F1", jump: "'ATIVO', 'VENDA'" },
+        { label: "Em Hospitais — Comodato", sub: "Patrimônio LYDA em operação", count: g.com, color: "#1A73BF", jump: "'ATIVO', 'COMODATO'" },
+        { label: "Em Hospitais — Venda", sub: "Vendidos e em uso nos clientes", count: g.vnd, color: "#0F4C82", jump: "'ATIVO', 'VENDA'" },
         { label: "Em Hospitais — Outras Modalidades", sub: "Propriedade LYDA alocada em cliente", count: g.outros, color: "#64748B", jump: "'ATIVO'" },
-        { label: "Estoque da LYDA — Novos", sub: "Equipamentos novos na sede", count: g.novos, color: "#10B981", jump: "'ESTOQUE_NOVOS'" },
-        { label: "Estoque da LYDA — Usados", sub: "Usados disponíveis na sede", count: g.usados, color: "#34D399", jump: "'ESTOQUE_USADOS'" },
-        { label: "Estoque da LYDA — Backup / Retorno", sub: "Backup ou devolvidos", count: g.backup, color: "#A7F3D0", jump: "'ESTOQUE_BACKUP'" },
-        { label: "Manutenção / Reparo (SP)", sub: "Assistência técnica ou defeito", count: g.manut, color: "#E11D48", jump: "'DEFEITO'" },
+        { label: "Estoque da LYDA — Novos", sub: "Equipamentos novos na sede", count: g.novos, color: "#16A34A", jump: "'ESTOQUE_NOVOS'" },
+        { label: "Estoque da LYDA — Usados", sub: "Usados disponíveis na sede", count: g.usados, color: "#22C55E", jump: "'ESTOQUE_USADOS'" },
+        { label: "Estoque da LYDA — Backup / Retorno", sub: "Backup ou devolvidos", count: g.backup, color: "#F59E0B", jump: "'ESTOQUE_BACKUP'" },
+        { label: "Manutenção / Reparo (SP)", sub: "Assistência técnica ou defeito", count: g.manut, color: "#CC2229", jump: "'DEFEITO'" },
       ].filter(sg => sg.count > 0);
     }
 
@@ -4250,7 +4264,7 @@ function renderExecutiveDashboard() {
         <div style="display:flex; align-items:center; gap:22px; flex-wrap:wrap;">
           <div class="dash-donut-svg-wrap">
             <svg width="170" height="170" viewBox="0 0 170 170">
-              <circle cx="85" cy="85" r="${r}" fill="transparent" stroke="#F1F5F9" stroke-width="22"></circle>
+              <circle cx="85" cy="85" r="${r}" fill="transparent" stroke="var(--color-dsf-surface-3)" stroke-width="22"></circle>
               ${circlesSvg}
             </svg>
             <div class="dash-donut-center">
@@ -4281,9 +4295,9 @@ function renderExecutiveDashboard() {
     });
 
     const modRows = [
-      { key: "PROPRIEDADE LYDA", title: "Propriedade LYDA (Estoque / Sede)", color: "#10B981", badge: "badge-em-dia" },
-      { key: "VENDA", title: "Venda (Equipamentos Vendidos a Clientes)", color: "#6366F1", badge: "badge-dwl" },
-      { key: "COMODATO", title: "Comodato (Patrimônio LYDA em Hospitais)", color: "#0284C7", badge: "badge-sim" },
+      { key: "PROPRIEDADE LYDA", title: "Propriedade LYDA (Estoque / Sede)", color: "#16A34A", badge: "badge-em-dia" },
+      { key: "VENDA", title: "Venda (Equipamentos Vendidos a Clientes)", color: "#0F4C82", badge: "badge-dwl" },
+      { key: "COMODATO", title: "Comodato (Patrimônio LYDA em Hospitais)", color: "#1A73BF", badge: "badge-sim" },
       { key: "ALUGUEL", title: "Aluguel / Locação Temporária", color: "#F59E0B", badge: "badge-vencendo" },
     ];
 
@@ -4329,27 +4343,27 @@ function renderExecutiveDashboard() {
         <span>${cOk} em dia • ${cntPend6m} pendentes</span>
       </div>
       <div class="dash-cycle-stacked-bar">
-        <div style="width:${pOk}%; background:#10B981;" title="Em Dia: ${cOk}"></div>
+        <div style="width:${pOk}%; background:#16A34A;" title="Em Dia: ${cOk}"></div>
         <div style="width:${pVencendo}%; background:#F59E0B;" title="Perto de 6m: ${cVencendo}"></div>
-        <div style="width:${pVencida}%; background:#E11D48;" title="Vencidos: ${cVencida}"></div>
-        <div style="width:${pSemData}%; background:#94A3B8;" title="Sem Data Base: ${cSemData}"></div>
+        <div style="width:${pVencida}%; background:#CC2229;" title="Vencidos: ${cVencida}"></div>
+        <div style="width:${pSemData}%; background:#64748B;" title="Sem Data Base: ${cSemData}"></div>
       </div>
 
       <div class="dash-cycle-grid">
-        <div class="dash-cycle-box" style="border-left:3px solid #10B981;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('EM_DIA');">
-          <div class="dcb-val" style="color:#059669;">${cOk}</div>
+        <div class="dash-cycle-box" style="border-left:3px solid #16A34A;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('EM_DIA');">
+          <div class="dcb-val" style="color:var(--color-dsf-success-text);">${cOk}</div>
           <div class="dcb-lbl">Em Dia (6m)</div>
         </div>
         <div class="dash-cycle-box" style="border-left:3px solid #F59E0B;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCENDO');">
-          <div class="dcb-val" style="color:#D97706;">${cVencendo}</div>
+          <div class="dcb-val" style="color:var(--color-dsf-warning-text);">${cVencendo}</div>
           <div class="dcb-lbl">Perto 6m (<=45d)</div>
         </div>
-        <div class="dash-cycle-box" style="border-left:3px solid #E11D48;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCIDA');">
-          <div class="dcb-val" style="color:#E11D48;">${cVencida}</div>
+        <div class="dash-cycle-box" style="border-left:3px solid #CC2229;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('VENCIDA');">
+          <div class="dcb-val" style="color:var(--color-dsf-danger-text);">${cVencida}</div>
           <div class="dcb-lbl">Vencidos (>6m)</div>
         </div>
         <div class="dash-cycle-box" style="border-left:3px solid #64748B;" onclick="switchTab('tab-radar6m'); setRadarSubFilter('SEM_DATA');">
-          <div class="dcb-val" style="color:#475569;">${cSemData}</div>
+          <div class="dcb-val" style="color:var(--color-dsf-text-muted);">${cSemData}</div>
           <div class="dcb-lbl">Sem Data Base</div>
         </div>
       </div>
@@ -4401,7 +4415,7 @@ function renderExecutiveDashboard() {
       .sort((a, b) => b.count - a.count)
       .slice(0, 5);
     const maxCityCount = Math.max(1, topCities[0] ? topCities[0].count : 1);
-    const cityColors = ["#2563EB", "#0284C7", "#0D9488", "#4F46E5", "#7C3AED"];
+    const cityColors = ["#1A73BF", "#0F4C82", "#16A34A", "#F59E0B", "#64748B"];
 
     cidWrap.innerHTML = topCities.map((cObj, idx) => {
       const pctBar = Math.round((cObj.count / maxCityCount) * 100);
@@ -4486,10 +4500,10 @@ function renderExecutiveDashboard() {
     } else {
       actWrap.innerHTML = recent.map(h => {
         const acao = String(h.ACAO || "MOVIMENTAÇÃO");
-        let dotColor = "#2563EB";
-        if (acao.includes("ESTOQUE") || acao.includes("ENTRADA")) dotColor = "#10B981";
-        else if (acao.includes("DEFEITO") || acao.includes("EXCLU")) dotColor = "#E11D48";
-        else if (acao.includes("ROTA")) dotColor = "#D97706";
+        let dotColor = "#1A73BF";
+        if (acao.includes("ESTOQUE") || acao.includes("ENTRADA")) dotColor = "#16A34A";
+        else if (acao.includes("DEFEITO") || acao.includes("EXCLU")) dotColor = "#CC2229";
+        else if (acao.includes("ROTA")) dotColor = "#F59E0B";
 
         return `
           <div class="dash-activity-item">
@@ -4936,24 +4950,25 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
         .no-print-bar {
           max-width: 277mm;
           margin: 0 auto 14px auto;
-          background: #0F172A;
+          background: #0F4C82;
           color: #FFF;
           padding: 10px 16px;
-          border-radius: 6px;
+          border-radius: 10px;
           display: flex;
           align-items: center;
           justify-content: space-between;
         }
         .no-print-bar button {
-          background: #2563EB;
+          background: #1A73BF;
           color: #FFF;
           border: none;
           padding: 7px 14px;
-          border-radius: 5px;
+          border-radius: 8px;
           font-weight: 700;
           cursor: pointer;
           font-size: 12px;
         }
+        .no-print-bar button:hover { background: #0B355C; }
         .report-sheet {
           max-width: 277mm;
           margin: 0 auto;
@@ -4967,12 +4982,12 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
           align-items: center;
           justify-content: space-between;
           gap: 20px;
-          border-bottom: 1.5px solid #CBD5E1;
+          border-bottom: 2px solid #1A73BF;
           padding-bottom: 12px;
           margin-bottom: 14px;
         }
         .timbre-title {
-          border-left: 1.5px solid #94A3B8;
+          border-left: 2px solid #1A73BF;
           padding-left: 16px;
           text-align: right;
         }
@@ -4980,7 +4995,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
           margin: 0;
           font-size: 15px;
           font-weight: 800;
-          color: #0F172A;
+          color: #0F4C82;
           letter-spacing: -0.2px;
         }
         .timbre-title p {
@@ -5061,20 +5076,24 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          margin: 6px 0 6px 0;
+          margin: 8px 0 6px 0;
+          background: #0F4C82;
+          color: #FFFFFF;
+          padding: 5px 10px;
+          border-radius: 4px;
         }
         .section-head h2 {
           margin: 0;
-          font-size: 12px;
+          font-size: 10.5px;
           font-weight: 800;
           text-transform: uppercase;
-          letter-spacing: 0.3px;
-          color: #0F172A;
+          letter-spacing: 0.4px;
+          color: #FFFFFF;
         }
         .section-head span {
-          font-size: 10px;
-          color: #64748B;
-          font-weight: 600;
+          font-size: 9.5px;
+          color: #BAE6FD;
+          font-weight: 700;
         }
 
         table:not(.exec-summary-table) {
@@ -5085,7 +5104,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
         }
         thead { display: table-header-group; }
         table:not(.exec-summary-table) th {
-          background: #0F172A;
+          background: #0F4C82;
           color: #FFFFFF;
           text-align: left;
           padding: 7px 8px;
@@ -5093,7 +5112,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
           text-transform: uppercase;
           letter-spacing: 0.4px;
           font-weight: 700;
-          border: 1px solid #1E293B;
+          border: 1px solid #1A73BF;
         }
         table:not(.exec-summary-table) td {
           border: 1px solid #E2E8F0;
@@ -5105,7 +5124,7 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
           background: #F8FAFC;
         }
         tr { page-break-inside: avoid; }
-        tr.tr-def td:first-child { color: #9F1239; font-weight: 800; }
+        tr.tr-def td:first-child { color: #CC2229; font-weight: 800; }
         .mono { font-family: "Courier New", Consolas, monospace; font-weight: 700; white-space: nowrap; }
 
         .tag {
@@ -5113,15 +5132,15 @@ function openExecutiveReportPrintWindow(reportType = "GERAL") {
           border: 1px solid #CBD5E1;
           background: #F8FAFC;
           color: #0F172A;
-          border-radius: 3px;
-          padding: 1px 6px;
-          font-size: 9.5px;
+          border-radius: 999px;
+          padding: 1px 7px;
+          font-size: 9px;
           font-weight: 700;
           white-space: nowrap;
         }
-        .tag-ok { border-color: #A7F3D0; background: #F0FDF4; color: #065F46; }
-        .tag-warn { border-color: #FCD34D; background: #FFFBEB; color: #92400E; }
-        .tag-bad { border-color: #FDA4AF; background: #FFF1F2; color: #9F1239; }
+        .tag-ok { border-color: #86EFAC; background: #F0FDF4; color: #15803D; }
+        .tag-warn { border-color: #FCD34D; background: #FFFBEB; color: #B45309; }
+        .tag-bad { border-color: #CC2229; background: #CC2229; color: #FFFFFF; }
         .tag-neutral { border-color: #CBD5E1; background: #F8FAFC; color: #334155; }
 
         .gov-signatures-grid {
@@ -6264,7 +6283,7 @@ function renderServerAndSharepointTab() {
   const candDiv = document.getElementById("divSharepointCandidates");
   if (cands.length > 0) {
     candDiv.innerHTML =
-      `<div style="font-size:11px; font-weight:700; color:#1E40AF; margin-bottom:4px;">Pastas OneDrive / SharePoint detectadas neste PC (clique para selecionar):</div>` +
+      `<div style="font-size:11px; font-weight:700; color:var(--color-dsf-primary-text); margin-bottom:4px;">Pastas OneDrive / SharePoint detectadas neste PC (clique para selecionar):</div>` +
       cands.map(p => `
         <button class="btn btn-secondary btn-sm" style="margin-right:6px; margin-bottom:4px;" onclick="document.getElementById('inpSharepointDir').value='${escapeHtml(p).replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'">
           Usar: ${escapeHtml(p)}
@@ -6712,11 +6731,107 @@ let UI_RESTORING = false;
 let UI_PUSH_TIMER = null;
 let UI_SCROLL_BY_TAB = {};
 
+const UI_THEME_KEY = "lyda_theme_mode";
+
+function isDarkThemeActive() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function updateBrandLogosForTheme() {
+  const dark = isDarkThemeActive();
+  const adaptiveLogo = dark
+    ? (APP_STATE.logo_white_data_uri || APP_STATE.logo_data_uri)
+    : (APP_STATE.logo_data_uri || APP_STATE.logo_white_data_uri);
+  const darkSurfaceLogo = APP_STATE.logo_white_data_uri || APP_STATE.logo_data_uri;
+
+  if (adaptiveLogo) {
+    const topLogo = document.getElementById("logoContainer");
+    if (topLogo) topLogo.innerHTML = `<img src="${adaptiveLogo}" alt="LYDA" />`;
+    const loginFormLogo = document.getElementById("loginLogoFormContainer");
+    if (loginFormLogo) loginFormLogo.innerHTML = `<img src="${adaptiveLogo}" alt="LYDA" />`;
+  }
+  if (darkSurfaceLogo) {
+    const loginShowcaseLogo = document.getElementById("loginLogoContainer");
+    if (loginShowcaseLogo) loginShowcaseLogo.innerHTML = `<img src="${darkSurfaceLogo}" alt="LYDA" />`;
+  }
+}
+
+function applyThemeMode(mode) {
+  const isDark = mode === "dark";
+  document.documentElement.classList.toggle("dark", isDark);
+  document.documentElement.classList.toggle("light", !isDark);
+  try { localStorage.setItem(UI_THEME_KEY, isDark ? "dark" : "light"); } catch (e) {}
+
+  document.querySelectorAll(".theme-icon-sun").forEach(el => {
+    el.style.display = isDark ? "block" : "none";
+  });
+  document.querySelectorAll(".theme-icon-moon").forEach(el => {
+    el.style.display = isDark ? "none" : "block";
+  });
+  const tudLbl = document.getElementById("lblTudThemeToggle");
+  if (tudLbl) tudLbl.innerText = isDark ? "Alternar Tema Claro" : "Alternar Tema Escuro";
+  updateBrandLogosForTheme();
+}
+
+function toggleThemeMode() {
+  applyThemeMode(isDarkThemeActive() ? "light" : "dark");
+}
+
+function initThemeModeFromStorage() {
+  let saved = "light";
+  try { saved = localStorage.getItem(UI_THEME_KEY) || "light"; } catch (e) {}
+  applyThemeMode(saved === "dark" ? "dark" : "light");
+}
+
+function toggleTopbarUserMenu(e) {
+  if (e) e.stopPropagation();
+  const dd = document.getElementById("topbarUserDropdown");
+  const btn = document.getElementById("btnTopbarUserMenu");
+  if (!dd) return;
+  const next = !dd.classList.contains("open");
+  dd.classList.toggle("open", next);
+  if (btn) btn.setAttribute("aria-expanded", next ? "true" : "false");
+}
+
+function closeTopbarUserMenu() {
+  const dd = document.getElementById("topbarUserDropdown");
+  const btn = document.getElementById("btnTopbarUserMenu");
+  if (dd) dd.classList.remove("open");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function hideSidebarTooltip() {
+  const tip = document.getElementById("sidebarFloatingTooltip");
+  if (tip) tip.classList.remove("visible");
+}
+
+function initSidebarFloatingTooltips() {
+  const tip = document.getElementById("sidebarFloatingTooltip");
+  const shell = document.getElementById("appShell");
+  if (!tip || !shell) return;
+  document.querySelectorAll(".sidebar .nav-tab").forEach(btn => {
+    btn.addEventListener("mouseenter", () => {
+      if (!shell.classList.contains("sidebar-collapsed")) return;
+      const label = btn.getAttribute("data-title") || (btn.innerText || "").trim();
+      if (!label) return;
+      const rect = btn.getBoundingClientRect();
+      tip.innerText = label;
+      tip.style.top = `${Math.round(rect.top + rect.height / 2)}px`;
+      tip.classList.add("visible");
+    });
+    btn.addEventListener("mouseleave", hideSidebarTooltip);
+    btn.addEventListener("click", hideSidebarTooltip);
+  });
+}
+
 function toggleSidebarCollapsed(forceState) {
   const shell = document.getElementById("appShell");
   if (!shell) return;
   const next = typeof forceState === "boolean" ? forceState : !shell.classList.contains("sidebar-collapsed");
   shell.classList.toggle("sidebar-collapsed", next);
+  hideSidebarTooltip();
+  const colBtnSpan = document.querySelector("#btnSidebarCollapse span");
+  if (colBtnSpan) colBtnSpan.innerText = next ? "Expandir" : "Recolher";
   try { localStorage.setItem(UI_SIDEBAR_KEY, next ? "1" : "0"); } catch (e) {}
   if (typeof routeLeafletMap !== "undefined" && routeLeafletMap) {
     setTimeout(() => routeLeafletMap.invalidateSize(), 250);
@@ -6924,6 +7039,7 @@ function initUiNavigationAndPersistence() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+  initThemeModeFromStorage();
   initLydaCustomDatePicker();
   const scanInp = document.getElementById("inpQuickScan");
   if (scanInp) {
@@ -6934,7 +7050,15 @@ window.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
+  document.addEventListener("click", e => {
+    const wrap = document.getElementById("topbarUserMenuWrap");
+    if (wrap && !wrap.contains(e.target)) closeTopbarUserMenu();
+  });
+  window.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeTopbarUserMenu();
+  });
   initSidebarCollapsedFromStorage();
+  initSidebarFloatingTooltips();
   document.querySelectorAll(".nav-tab").forEach(b => {
     const t = b.getAttribute("data-title");
     if (t) b.title = t;
